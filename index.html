@@ -15,9 +15,8 @@ nav{display:flex;gap:6px}nav button{background:transparent;border-color:transpar
 .page{display:none}.page.active{display:block}
 .intro{max-width:680px;margin:44px auto;padding:34px;background:#10100e;border:1px solid #403b30}
 h1{font-size:30px;font-weight:500;letter-spacing:.12em;margin:0 0 15px}.intro p{line-height:2.1;font-size:14px;color:#b9b09f}
-.start{margin-top:20px;border-color:var(--gold);padding:12px 26px}
+.start{margin-top:20px;border-color:var(--gold);padding:12px 26px}.home-actions{display:flex;flex-wrap:wrap;gap:10px}.home-intro{margin-top:12vh}.home-actions button{min-width:130px}
 .stage{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 10px;font-size:13px;letter-spacing:.12em;color:#c8bda8}
-.score{font-size:18px;color:#d9c59c;font-variant-numeric:tabular-nums}
 .scene{position:relative;isolation:isolate;min-height:700px;overflow:hidden;border:1px solid #39352d;background:#100f0d}
 .scene:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#05050488,#05050466),url("https://images.unsplash.com/photo-1755685977172-213081976785?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400") center 52%/cover no-repeat;filter:brightness(.62) saturate(.78)}
 .scene:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0008,transparent 35%,#0005)}
@@ -60,8 +59,9 @@ h1{font-size:30px;font-weight:500;letter-spacing:.12em;margin:0 0 15px}.intro p{
 <body>
 <div class="app">
 <header><div><div class="brand">MATCHA MASTER</div><div class="sub">一服を、手の中で。</div></div><nav><button class="active" data-page="play">遊ぶ</button><button data-page="rules">遊び方</button><button data-page="ranking">記録</button></nav></header>
-<section class="page active" id="play">
-<div class="stage"><span>薄茶を点てる</span><span class="score" id="score">0点</span></div>
+<section class="page active" id="home"><div class="intro home-intro"><h1>MATCHA MASTER</h1><p>道具を手に取り、湯を注ぎ、茶筅で一服を点てる。</p><div class="home-actions"><button class="start" data-page="play">遊ぶ</button><button class="start" data-page="rules">遊び方</button><button class="start" data-page="ranking">記録</button></div></div></section>
+<section class="page" id="play">
+<div class="stage"><span>薄茶を点てる</span><span>一服の支度</span></div>
 <div class="scene"><div class="worktop">
 <div class="bowl-zone"><div class="bowl" id="bowl" aria-label="茶碗"><div class="bowl-rim"><div class="tea" id="tea"><div class="foam" id="foam"></div></div></div><div class="stream" id="stream"></div><img class="whisk-live" id="whiskLive" alt="" src="https://images.unsplash.com/photo-1755685977172-213081976785?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=700"></div></div>
 <div class="tools">
@@ -80,18 +80,18 @@ h1{font-size:30px;font-weight:500;letter-spacing:.12em;margin:0 0 15px}.intro p{
 <div class="actions"><button class="light" id="discardBtn">茶碗を洗う</button><button id="finishBtn">点て終える</button></div>
 </section>
 <section class="page" id="rules"><div class="intro"><h1>遊び方</h1><p>抹茶缶は固定されています。茶杓を缶に重ねて粉をすくい、茶碗へ運んでください。抹茶缶そのものを茶碗へドラッグすると、10gすべて入ります。急須は持ち手をつかんで茶碗へドラッグし、傾けて注ぎます。湯温は画面下に常時表示されます。茶筅を茶碗へ入れ、茶碗の中を細かく前後に動かすと泡立ちます。</p><button class="start" data-page="play">遊ぶ</button></div></section>
-<section class="page" id="ranking"><div class="intro"><h1>記録</h1><p>この試作版では、現在の一服の得点のみ表示しています。全国ランキング機能はまだ接続されていません。</p><button class="start" data-page="play">遊ぶ</button></div></section>
-<div class="result" id="result" hidden><div>一服の記録</div><strong id="finalScore">0</strong><div>点</div><p id="resultText"></p><button class="start" id="closeResult">戻る</button></div>
+<section class="page" id="ranking"><div class="intro"><h1>記録</h1><p>ここには、これまでに点てた一服の履歴を表示します。現在は記録機能の保存処理は未実装です。</p><button class="start" data-page="play">遊ぶ</button></div></section>
+<div class="result" id="result" hidden><div>一服の記録</div><p id="resultText"></p><button class="start" id="closeResult">戻る</button></div>
 </div>
 <div class="particles" id="particles"></div>
 <script>
 (function(){
-const $=id=>document.getElementById(id);let temp=20,heating=false,heatTimer=null,coolTimer=null,water=0,powder=0,foam=0,score=0,loaded=false,whiskReady=false,drag=null,activeWhisk=false,points=[],pourLoop=null;
+const $=id=>document.getElementById(id);let temp=20,heating=false,heatTimer=null,coolTimer=null,water=0,powder=0,foam=0,loaded=false,whiskReady=false,drag=null,activeWhisk=false,points=[],pourLoop=null;
 const bowl=$('bowl'),tin=$('tin'),kettle=$('kettle');
 function msg(t){$('feedback').textContent=t}
 function paintTemp(){$('tempNow').textContent=Math.round(temp)+'℃';$('thermoFill').style.height=temp+'%'}
 function updateTea(){const tea=$('tea');tea.classList.toggle('visible',water>0||powder>0);tea.style.inset=Math.max(0,28-water*.3)+'%';$('foam').style.opacity=String(Math.min(.95,foam/100));$('foam').style.backgroundSize=Math.max(5,13-foam/12)+'px '+Math.max(5,13-foam/12)+'px'}
-function calc(){score=Math.min(100,Math.round(Math.min(20,powder*7)+Math.min(22,water*.36)+Math.max(0,20-Math.abs(temp-80)*.55)+(whiskReady?8:0)+foam*.32));$('score').textContent=score+'点'}
+function calc(){/* 点数評価は行わず、工程と状態のみを表示 */}
 function heat(){if(heating){heating=false;clearInterval(heatTimer);$('heatBtn').textContent='湯を沸かす';return}heating=true;clearInterval(coolTimer);$('heatBtn').textContent='加熱を止める';heatTimer=setInterval(()=>{temp=Math.min(100,temp+.9);paintTemp();if(temp>=100){heating=false;clearInterval(heatTimer);$('heatBtn').textContent='湯を沸かす';msg('湯が沸きました。少し冷ましてから注ぎます。');coolTimer=setInterval(()=>{if(!heating&&temp>20){temp=Math.max(20,temp-.2);paintTemp()}},1000)}},500)}
 function reset(){clearInterval(heatTimer);clearInterval(coolTimer);heating=false;temp=20;water=0;powder=0;foam=0;loaded=false;whiskReady=false;updateTea();paintTemp();calc();$('heatBtn').textContent='湯を沸かす';msg('茶碗を洗いました。新しい一服を始められます。')}
 function rectHit(el,x,y){const r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
@@ -112,7 +112,7 @@ $('heatBtn').addEventListener('click',heat);$('resetBtn').addEventListener('clic
 bowl.addEventListener('pointerdown',e=>{if(!whiskReady)return;activeWhisk=true;points=[{x:e.clientX,y:e.clientY}];bowl.setPointerCapture(e.pointerId)});
 bowl.addEventListener('pointermove',e=>{if(!activeWhisk)return;points.push({x:e.clientX,y:e.clientY});if(points.length>28)points.shift();const r=bowl.getBoundingClientRect(),w=$('whiskLive');w.style.display='block';w.style.left=(e.clientX-r.left)+'px';w.style.top=(e.clientY-r.top)+'px';if(points.length>2){const a=points[points.length-1],b=points[points.length-2],dist=Math.hypot(a.x-b.x,a.y-b.y);foam=Math.min(100,foam+dist*.13);w.style.transform='translate(-50%,-50%) rotate('+Math.atan2(a.y-b.y,a.x-b.x)+'rad)';updateTea();calc()}});
 function stopWhisk(){activeWhisk=false;$('whiskLive').style.display='none'}bowl.addEventListener('pointerup',stopWhisk);bowl.addEventListener('pointercancel',stopWhisk);
-$('finishBtn').addEventListener('click',()=>{$('finalScore').textContent=score;$('resultText').textContent='抹茶 '+powder.toFixed(1)+'g ／ 湯 '+water.toFixed(0)+'ml ／ 湯温 '+Math.round(temp)+'℃';$('result').hidden=false});
+$('finishBtn').addEventListener('click',()=>{$('resultText').textContent='抹茶 '+powder.toFixed(1)+'g ／ 湯 '+water.toFixed(0)+'ml ／ 湯温 '+Math.round(temp)+'℃';$('result').hidden=false});
 $('closeResult').addEventListener('click',()=>$('result').hidden=true);
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(b.dataset.page).classList.add('active');document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('active',n.dataset.page===b.dataset.page))}));
 paintTemp();calc();
