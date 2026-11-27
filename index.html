@@ -1,192 +1,112 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#eee9df">
-<title>MATCHA MASTER</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#eeeae1"><title>MATCHA MASTER</title>
 <style>
-:root{--paper:#eee9df;--wood:#c7a77c;--wood2:#b99162;--ink:#26342b;--muted:#788078;--green:#4f754d;--deep:#294b36;--cream:#fffdf8;--line:#d8d0c1}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:3px solid #5e8e69;outline-offset:3px}
-.app{max-width:1180px;margin:auto;padding:18px 22px 28px;min-height:100svh}
-header{display:flex;justify-content:space-between;align-items:center;padding:3px 2px 15px;border-bottom:1px solid #d5cbb9}
-.brand{font-size:15px;font-weight:850;letter-spacing:.18em}.tagline{font-size:10px;letter-spacing:.16em;color:#85867d;margin-top:3px}
-.status{font-size:12px;color:#777b70}
-.desk{position:relative;margin-top:18px;min-height:690px;border-radius:24px;background:linear-gradient(110deg,#c9aa81,#c5a47a 48%,#c2a078);box-shadow:inset 0 1px 4px #765b3b22,0 8px 18px #4a382515;overflow:hidden;padding:22px}
-.desk:before{content:"";position:absolute;inset:0;opacity:.08;background:repeating-linear-gradient(2deg,transparent 0 34px,#785532 35px,#785532 36px,transparent 37px 72px);pointer-events:none}
-.layout{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;min-height:640px}
-.left{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
-.tools{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;max-width:720px;min-height:142px;padding:5px 8px 12px}
-.tool{width:108px;height:126px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:8px;box-shadow:none;touch-action:none;user-select:none;position:relative;transition:transform .12s;cursor:grab}
-.tool:active{transform:translateY(2px)}.tool svg{width:104px;height:118px;overflow:visible;filter:drop-shadow(0 7px 4px #4a382533)}.tool.used{opacity:1}
-.tool.dragging{z-index:20;opacity:.25}.tool.loaded:after{content:'';position:absolute;width:12px;height:12px;border-radius:50%;background:#728b4e;top:24px;right:20px;border:2px solid #dbe1c8}
-.work{display:flex;align-items:center;justify-content:center;flex:1;min-height:430px;position:relative}
-.bowl-target{width:min(440px,76vw);aspect-ratio:1;max-height:430px;border-radius:50%;position:relative;display:grid;place-items:center;touch-action:none;user-select:none;filter:drop-shadow(0 16px 13px #46321e38)}
-.bowl-outer{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 42% 30%,#fffdf6 0 43%,#d6d0c3 47%,#8e8d7e 52%,#f4efe4 57%,#a9a596 66%,#d8d1c3 73%,#7b7a6e 76%,#c9c1b2 83%);box-shadow:inset 0 7px 14px #fff9,inset 0 -12px 18px #625c5033}
-.bowl-inside{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 40% 32%,#f8f7f0,#d8d7cb 76%,#aaa99c);box-shadow:inset 0 4px 10px #7775;overflow:hidden}
-.tea-surface{position:absolute;inset:4%;border-radius:50%;overflow:hidden;background:rgba(224,235,228,.24);touch-action:none}
-.tea-surface.has-water{background:rgba(202,224,214,.36)}
-.tea-surface.whisking{background:radial-gradient(circle at 45% 38%,var(--tea-light,#a9b991),var(--tea-mid,#78945c) 68%,var(--tea-dark,#5a7948))}
-.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5f4d9 0 10%,#e7e9ca 20%,#c5d1a8 70%,#a4b68a);border:1px solid #e6ebd3aa;box-shadow:inset 0 1px 2px #fff9;opacity:.82;pointer-events:none}
-.whisk-art{position:absolute;width:45%;height:57%;left:50%;top:0;transform:translateX(-50%);pointer-events:none;z-index:4;opacity:.9}
-.bowl-actions{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:9px;padding:10px;background:#fffdf2ed;border:1px solid #d1c5ae;border-radius:14px;box-shadow:0 8px 25px #33271935}
-.bowl-actions button{padding:11px 17px;border-radius:9px;background:#31563e;color:white;font-weight:700;font-size:13px;white-space:nowrap}
-.bowl-actions .discard{background:#eee9df;color:#4c5148}
-.kettle-area{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:24px;padding:8px 12px 2px;border-top:1px solid #8c694255;min-height:160px}
-.kettle-card{width:220px;min-height:145px;border-radius:0;background:transparent;border:0;box-shadow:none;display:flex;align-items:center;justify-content:center;position:relative;touch-action:none;cursor:grab}
-.kettle-card svg{width:190px;height:150px;pointer-events:none;filter:drop-shadow(0 5px 4px #44352233)}
-.kettle-card.dragging{opacity:.5}
-.kettle-controls{width:min(390px,48%);background:transparent;border:0;border-radius:0;padding:8px 0;display:block}
-.kettle-controls.open{display:block}
-.kettle-toggle{width:100%;max-width:170px;padding:10px 14px;background:#31563e;color:white;border-radius:7px;font-weight:700}
-.kettle-toggle.off{background:#d8d3c8;color:#384238}
-.thermo-row{display:flex;align-items:center;gap:12px;margin-top:4px}
-.thermo{height:86px;width:13px;border-radius:8px;background:#e4e0d5;border:1px solid #bcb5a8;position:relative;overflow:hidden;margin-left:0}
-.thermo-fill{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(#df7858,#d84c38);border-radius:12px;transition:height .1s}
-.thermo-fill:after{content:"";position:absolute;bottom:-6px;left:-5px;width:30px;height:30px;border-radius:50%;background:#d84c38}
-.temp-labels{height:86px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#77796e}
-.temp-now{font-size:30px;font-weight:750;font-variant-numeric:tabular-nums;margin-left:8px;min-width:82px}
-.kettle-note{font-size:11px;color:#73776d;text-align:center}
-.stream{position:absolute;width:4px;height:0;background:#b7d3cc;border-radius:5px;top:42%;left:56%;z-index:8;pointer-events:none;opacity:0;box-shadow:0 0 1px #fff}
-.water-fill{position:absolute;width:0;height:0;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 36% 30%,#edf8f4 0%,#c9e1dc 28%,#9dc4bf 72%,#7ba9a4 100%);box-shadow:inset 0 2px 6px #fff9,0 1px 3px #496d6555;opacity:.94;transition:width .18s,height .18s;pointer-events:none;z-index:1}
-.water-fill:after{content:'';position:absolute;inset:3%;border-radius:50%;border:1px solid #f5fffc99;box-shadow:inset 0 0 8px #ffffff55}
-.stream.active{height:105px;opacity:.95;animation:flow .4s linear infinite}
-@keyframes flow{to{transform:translateY(12px)}}
-.scoop-count{position:absolute;right:12%;bottom:9%;font-size:12px;color:#69705e;background:#f7f4e8c9;border-radius:20px;padding:5px 9px;pointer-events:none}
-.drag-ghost{position:fixed;z-index:1000;width:100px;height:110px;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 9px 7px #32251d55)}
-.drag-ghost svg{width:100%;height:100%}
-.toast{position:fixed;z-index:1100;left:50%;bottom:28px;transform:translateX(-50%);background:#263b2d;color:white;padding:11px 18px;border-radius:30px;font-size:13px;box-shadow:0 8px 20px #0003;opacity:0;pointer-events:none;transition:opacity .2s}
-.toast.show{opacity:1}
-.result{display:none;position:fixed;z-index:1200;inset:0;background:#18251de8;align-items:center;justify-content:center;padding:20px}
-.result.open{display:flex}
-.result-card{width:min(430px,100%);background:#f8f4eb;border-radius:22px;padding:26px;box-shadow:0 20px 60px #0005}
-.result-title{font-size:12px;letter-spacing:.18em;color:#64775f}.score{font-size:76px;line-height:1.1;font-weight:900;color:#31563e;margin:12px 0}.score small{font-size:20px}
-.breakdown{border-top:1px solid #d9d1c2;margin-top:16px;padding-top:10px;font-size:13px;line-height:2}
-.result-card button{margin-top:18px;width:100%;padding:13px;background:#31563e;color:white;border-radius:11px;font-weight:700}
-.home-tabs{display:flex;gap:10px;flex-wrap:wrap}.home-tabs button,.home-back{background:#31563e;color:#fff;padding:13px 22px;border-radius:10px;font-weight:700}.home-back{margin-top:18px}
-.panel h2{font-size:22px}
-.footer{text-align:center;color:#766b5d;font-size:10px;letter-spacing:.1em;margin-top:12px}
-@media(max-width:760px){.app{padding:12px 10px 20px}.desk{padding:12px;min-height:0;border-radius:18px}.layout{position:relative;display:flex;flex-direction:column;gap:8px;min-height:0}.left{gap:8px}.tools{min-height:105px;gap:8px;padding:3px 126px 10px 2px;flex-wrap:nowrap;overflow-x:auto;max-width:100%}.tool{width:82px;min-width:82px;height:100px;border-radius:8px}.tool svg{width:82px;height:96px}.work{min-height:310px}.bowl-target{width:min(330px,78vw);max-height:none}.kettle-area{position:relative;width:100%;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;padding:8px 0 0;min-height:120px}.kettle-card{width:46%;min-height:112px}.kettle-card svg{width:150px;height:112px}.kettle-controls{position:relative;right:auto;top:auto;width:48%;min-height:0;padding:4px}.thermo-row{margin-top:5px;gap:6px}.thermo{height:76px}.temp-labels{height:76px}.temp-now{font-size:23px;min-width:68px}.kettle-note{display:block;font-size:10px}.status{font-size:10px}}
-@media(max-width:390px){.tool{width:72px;min-width:72px}.tool svg{width:72px}.work{min-height:285px}.kettle-card svg{width:132px}.temp-now{font-size:20px;min-width:60px}}
+:root{--ink:#252b25;--muted:#74786f;--green:#4b6846;--paper:#eeeae1}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;color:var(--ink);background:var(--paper)}
+button{font:inherit;border:0;cursor:pointer}.app{max-width:1120px;margin:auto;padding:18px 22px 28px}
+header{display:flex;justify-content:space-between;align-items:end;padding:0 2px 13px;border-bottom:1px solid #d2cfc5}
+.brand{font-size:14px;font-weight:800;letter-spacing:.18em}.sub{font-size:10px;letter-spacing:.13em;color:#89877e;margin-top:4px}
+nav{display:flex;gap:8px}nav button{background:transparent;padding:8px 12px;font-size:12px;color:#64675f}nav button.active{color:#263d2b;border-bottom:2px solid #526d4b}
+.page{display:none}.page.active{display:block}
+.intro{max-width:560px;margin:38px auto;background:#faf9f5;padding:30px;border:1px solid #d8d4c9}
+h1{font-size:28px;margin:0 0 10px;font-weight:650}.intro p{font-size:14px;line-height:1.9;color:#6f716a}
+.start{background:#354d37;color:white;padding:13px 24px;margin-top:18px}
+.stage{margin:18px 0 10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#676d62}
+.score{font-variant-numeric:tabular-nums;font-weight:700;color:#354d37}
+.scene{position:relative;min-height:650px;overflow:hidden;background:#29231e url("https://www.thes-traditions.com/img/cms/blog/inline/19/2.jpg") center 48%/cover no-repeat;border:1px solid #8e806d}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#16140f33,transparent 45%,#17140f22);pointer-events:none}
+.worktop{position:relative;z-index:1;min-height:650px;padding:24px;display:grid;grid-template-columns:1fr 330px;grid-template-rows:1fr auto;gap:12px}
+.bowl-zone{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:center;min-height:410px;position:relative}
+.bowl{width:min(390px,72vw);aspect-ratio:1;border-radius:50%;position:relative;touch-action:none;filter:drop-shadow(0 18px 12px #0008);background:radial-gradient(ellipse at 40% 28%,#f3f0e5 0 37%,#c5c0b2 41%,#77766e 47%,#eee9dc 51%,#7c786e 61%,#d8d2c4 67%,#625e55 72%,#aaa394 78%,#38342e 81%)}
+.bowl:before{content:"";position:absolute;inset:13%;border-radius:50%;background:radial-gradient(ellipse at 40% 25%,#77786c,#323a2c 78%);box-shadow:inset 0 7px 12px #111b}
+.liquid{position:absolute;z-index:2;inset:18%;border-radius:50%;overflow:hidden;opacity:0;background:radial-gradient(ellipse at 36% 25%,#b9c18b,#6d854d 58%,#394f2e);transition:opacity .25s}
+.liquid.active{opacity:1}
+.liquid:after{content:"";position:absolute;inset:4%;border-radius:50%;background-image:radial-gradient(#e3e7c7 1px,transparent 1.8px);background-size:10px 10px;opacity:var(--foam,.08);transition:opacity .25s,background-size .25s}
+.bowl-label{position:absolute;z-index:3;bottom:9%;left:0;right:0;text-align:center;color:#fff9;font-size:11px;letter-spacing:.08em}
+.tools{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px;background:#f2eee5e8;align-self:center}
+.tool{display:flex;align-items:center;gap:12px;padding:9px 10px;background:#fffdf8;border:1px solid #d9d3c7;min-height:72px;touch-action:none;cursor:grab}
+.tool:active{cursor:grabbing}.tool img{width:58px;height:54px;object-fit:contain}.tool span{font-size:13px}.tool small{display:block;color:#858276;font-size:10px;margin-top:3px}
+.kettle-row{grid-column:1/3;grid-row:2;display:flex;align-items:center;justify-content:center;gap:26px;padding:12px 18px;background:#f1eee6ed;border-top:1px solid #b8ad9d;min-height:150px}
+.kettle{width:190px;height:118px;position:relative;cursor:grab;touch-action:none;flex:none}
+.kettle svg{width:100%;height:100%;filter:drop-shadow(0 5px 4px #0003)}
+.temperature{display:flex;align-items:center;gap:12px;min-width:260px}
+.thermometer{height:92px;width:14px;border-radius:12px;background:#dedbd2;border:1px solid #aaa79e;position:relative;overflow:hidden}
+.thermometer i{position:absolute;bottom:0;left:0;right:0;height:0;background:#c45b42;border-radius:10px;transition:height .15s}
+.scale{height:92px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#77766f}
+.reading{font-size:30px;font-weight:650;font-variant-numeric:tabular-nums;min-width:82px}
+.temp-actions{display:flex;flex-direction:column;gap:8px}.temp-actions button{background:#3b553c;color:white;padding:9px 14px;font-size:12px;min-width:104px}.temp-actions button.secondary{background:#ddd9ce;color:#42483f}
+.kettle-caption{font-size:10px;color:#77766f;max-width:120px;line-height:1.5}
+.stream{position:absolute;z-index:5;left:50%;top:5%;width:4px;height:0;border-radius:4px;background:#d9e6df;opacity:0;pointer-events:none;box-shadow:0 0 4px #fff}
+.stream.on{height:100px;opacity:.9}
+.dragging{position:fixed;z-index:1000;pointer-events:none;opacity:.88;filter:drop-shadow(0 10px 8px #0007);transform:translate(-50%,-50%)}
+.feedback{color:white;text-align:center;min-height:22px;font-size:12px;text-shadow:0 1px 4px #000;margin-top:8px}
+.actions{display:flex;justify-content:center;gap:8px;margin:12px}.actions button{background:#354d37;color:white;padding:10px 18px;font-size:12px}.actions .light{background:#e3ded3;color:#353b33}
+.result{max-width:520px;margin:40px auto;padding:28px;background:#faf9f5;text-align:center}.result strong{display:block;font-size:64px;color:#354d37}
+@media(max-width:700px){.app{padding:12px}.brand{font-size:12px}nav button{padding:7px 6px;font-size:11px}.scene{min-height:0}.worktop{min-height:0;padding:10px;display:flex;flex-direction:column;gap:8px}.bowl-zone{min-height:300px}.bowl{width:min(310px,78vw)}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px}.tool{min-height:60px;padding:6px;gap:6px}.tool img{width:42px;height:42px}.tool span{font-size:11px}.tool small{font-size:9px}.kettle-row{gap:9px;padding:10px 7px;min-height:112px;flex-wrap:wrap}.kettle{width:112px;height:82px}.temperature{gap:7px;min-width:0}.thermometer,.scale{height:72px}.reading{font-size:22px;min-width:54px}.temp-actions button{min-width:72px;padding:8px;font-size:10px}.kettle-caption{display:none}.feedback{margin:5px 0}.stage{margin:12px 0 8px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div><div class="brand">MATCHA MASTER</div><div class="tagline">A QUIET CRAFT, A REAL SCORE</div></div><div class="status" id="status"> </div></header>
-<section id="home" class="panel" style="margin-top:18px;padding:28px;max-width:760px;margin-left:auto;margin-right:auto;background:#faf7ef;border:1px solid #d8d0c1;border-radius:18px">
-<div style="font-size:11px;letter-spacing:.2em;color:#71806b">MATCHA MASTER</div>
-<h1 style="font-size:32px;margin:10px 0 8px">一服を、点てる。</h1>
-<p style="font-size:14px;color:#72786f;line-height:1.8;margin-bottom:22px">道具を手に取り、お湯を準備し、自分の手で抹茶を点てよう。</p>
-<div class="home-tabs"><button data-page="play">遊ぶ</button><button data-page="rules">ルール説明</button><button data-page="ranking">全国ランキング</button></div>
+<header><div><div class="brand">MATCHA MASTER</div><div class="sub">A QUIET CRAFT, A REAL SCORE</div></div><nav><button class="active" data-page="play">遊ぶ</button><button data-page="rules">ルール説明</button><button data-page="ranking">全国ランキング</button></nav></header>
+<section class="page active" id="play">
+<div class="stage"><span>一服を点てる</span><span class="score" id="score">0点</span></div>
+<div class="scene"><div class="worktop">
+<div class="bowl-zone"><div class="bowl" id="bowl"><div class="liquid" id="liquid"></div><div class="bowl-label">CHAWAN</div><div class="stream" id="stream"></div></div></div>
+<div class="tools">
+<div class="tool" data-tool="tin"><img alt="" src="https://www.svgrepo.com/download/521654/can.svg"><span>抹茶缶<small>茶杓で粉をすくう</small></span></div>
+<div class="tool" data-tool="scoop"><img alt="" src="https://www.svgrepo.com/download/521693/spoon.svg"><span>茶杓<small>缶から茶碗へ運ぶ</small></span></div>
+<div class="tool" data-tool="sieve"><img alt="" src="https://www.svgrepo.com/download/521684/filter.svg"><span>茶こし<small>粉をふるう</small></span></div>
+<div class="tool" data-tool="whisk"><img alt="" src="https://www.svgrepo.com/download/521674/brush.svg"><span>茶筅<small>茶碗の中で動かす</small></span></div>
+</div>
+<div class="kettle-row">
+<div class="kettle" id="kettle" aria-label="ケトルを茶碗へドラッグ">
+<svg viewBox="0 0 220 140" aria-hidden="true"><defs><linearGradient id="body" x1="0" x2="1"><stop stop-color="#aeb6b1"/><stop offset=".28" stop-color="#f5f6f2"/><stop offset=".72" stop-color="#dce1dc"/><stop offset="1" stop-color="#a0aaa3"/></linearGradient></defs><ellipse cx="112" cy="125" rx="65" ry="8" fill="#463e34" opacity=".23"/><path d="M63 43 Q29 27 30 57 L34 94 Q37 116 67 105" fill="none" stroke="#dce2dc" stroke-width="14"/><path d="M73 38 Q72 28 91 27 L143 28 Q164 31 168 51 L161 112 Q116 127 69 111Z" fill="url(#body)" stroke="#8c9790" stroke-width="2"/><path d="M74 56 Q49 43 19 57 L47 78 L74 77Z" fill="#e8ece8" stroke="#929c95" stroke-width="2"/><path d="M82 70 Q116 62 156 70 L153 102 Q117 113 84 102Z" fill="#9ebbb6" opacity=".8" stroke="#8c9f99"/><path d="M83 83 Q116 78 154 83" stroke="#f7fffb" stroke-width="2" opacity=".7"/><path d="M88 26 Q116 17 147 26 L143 34 Q116 29 91 34Z" fill="#d6dcd6" stroke="#929c95" stroke-width="2"/><ellipse cx="117" cy="22" rx="17" ry="5" fill="#c4ccc5"/><path d="M70 111 Q116 125 165 111 L169 122 Q116 137 66 122Z" fill="#68746d"/></svg>
+</div>
+<div class="temperature"><div class="thermometer"><i id="thermoFill"></i></div><div class="scale"><span>100℃</span><span>50℃</span><span>0℃</span></div><div class="reading" id="tempNow">20℃</div></div>
+<div class="temp-actions"><button id="heatBtn">加熱する</button><button class="secondary" id="resetBtn">最初から</button></div><div class="kettle-caption">ケトルを茶碗へドラッグして注ぐ</div>
+</div>
+</div></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="light" id="discardBtn">茶碗を洗う</button><button id="finishBtn">完成・採点</button></div>
 </section>
-<section id="rulesPage" class="panel" style="display:none;margin-top:18px;max-width:760px;margin-left:auto;margin-right:auto;padding:24px;background:#faf7ef;border:1px solid #d8d0c1;border-radius:18px">
-<h2>ルール説明</h2>
-<p style="line-height:1.9;margin-top:14px;color:#606a60">テーブルの道具をドラッグして使います。ケトルで湯を沸かし、茶筅通しをしてから抹茶を点てます。茶杓は抹茶缶に触れて粉をすくい、茶碗へ運びます。茶碗の中では指を動かして泡立てます。最後に茶碗をタップして「完成」を選ぶと採点されます。途中で「捨てる」を選ぶと最初からやり直しです。</p>
-<button class="home-back" data-page="home">戻る</button>
-</section>
-<section id="rankingPage" class="panel" style="display:none;margin-top:18px;max-width:760px;margin-left:auto;margin-right:auto;padding:24px;background:#faf7ef;border:1px solid #d8d0c1;border-radius:18px">
-<h2>全国ランキング</h2>
-<p style="line-height:1.9;margin-top:14px;color:#606a60">全国ランキングを公開するには、全プレイヤーのスコアを保存・共有するサーバーが必要です。現在はランキング用サーバーが未接続のため、順位はまだ表示できません。</p>
-<button class="home-back" data-page="home">戻る</button>
-</section>
-<section class="desk" id="gameDesk" style="display:none">
-<div class="layout">
-<div class="left">
-<div class="tools" aria-label="茶道具">
-<div class="tool" data-tool="tin" aria-label="抹茶缶"><svg viewBox="0 0 100 110"><ellipse cx="50" cy="91" rx="31" ry="7" fill="#684d31" opacity=".25"/><path d="M23 35 L77 35 L73 88 Q50 98 27 88Z" fill="#4d694b" stroke="#344d37" stroke-width="2.5"/><path d="M26 35 Q50 24 74 35 L72 43 Q50 52 28 43Z" fill="#8da17d" stroke="#344d37" stroke-width="2"/><ellipse cx="50" cy="34" rx="27" ry="10" fill="#c9d0b8" stroke="#344d37" stroke-width="2"/><ellipse cx="50" cy="34" rx="21" ry="6" fill="#405b3c"/><ellipse cx="50" cy="34" rx="15" ry="4" fill="#738d53"/><path d="M30 57 Q50 64 70 57" stroke="#c7d3b6" stroke-width="2" opacity=".6" fill="none"/><path d="M36 74 Q50 78 64 74" stroke="#c7d3b6" stroke-width="1.5" opacity=".5" fill="none"/></svg></div>
-<div class="tool" data-tool="scoop" aria-label="茶杓"><svg viewBox="0 0 100 110"><path d="M22 83 Q39 65 55 46 L76 17" fill="none" stroke="#9b7047" stroke-width="7" stroke-linecap="round"/><path d="M14 84 Q6 78 12 70 Q19 64 31 72 Q38 77 33 85 Q26 94 14 84Z" fill="#c29461" stroke="#79583d" stroke-width="2"/><path d="M13 77 Q21 70 31 78" fill="none" stroke="#e6c99a" stroke-width="2"/><path d="M73 19 L80 10" stroke="#e1c18e" stroke-width="3" stroke-linecap="round"/></svg></div>
-<div class="tool" data-tool="sieve" aria-label="茶こし"><svg viewBox="0 0 100 110"><path d="M18 32 Q50 44 82 32 L69 72 Q50 84 31 72Z" fill="#d9d6c8" stroke="#8a897d" stroke-width="3"/><path d="M18 32 Q50 45 82 32" stroke="#77786d" stroke-width="4" fill="none"/><path d="M31 72 L23 87 M69 72 L77 87" stroke="#8a897d" stroke-width="4" stroke-linecap="round"/><path d="M34 45 L66 65 M45 43 L60 69 M60 44 L43 68 M25 55 L74 55" stroke="#a5a394" stroke-width="1.3"/></svg></div>
-<div class="tool" data-tool="whisk" aria-label="茶筅"><svg viewBox="0 0 100 110"><path d="M42 10 Q50 4 58 10 L56 60 Q50 68 44 60Z" fill="#c59a62" stroke="#88653e" stroke-width="2"/><path d="M44 56 Q28 67 25 91 M46 57 Q36 72 35 96 M48 59 Q43 75 44 98 M50 60 L50 100 M52 59 Q57 75 56 98 M54 57 Q64 72 65 96 M56 56 Q72 67 75 91" stroke="#d8c89f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M42 10 Q50 14 58 10" stroke="#e3c28c" stroke-width="2" fill="none"/></svg></div>
+<section class="page" id="rules"><div class="intro"><h1>遊び方</h1><p>茶杓を抹茶缶にドラッグして粉を取り、茶碗へ運びます。ケトルは加熱ボタンで温度を上げ、茶碗へドラッグするとお湯を注げます。茶筅を茶碗へ入れたら、茶碗の中で前後・上下・円の動きを試してください。動きに応じて泡の細かさと色が変化します。</p><button class="start" data-page="play">遊ぶ</button></div></section>
+<section class="page" id="ranking"><div class="intro"><h1>全国ランキング</h1><p>ランキングサーバーは未接続です。現在はこの端末内で採点結果を表示します。</p><button class="start" data-page="play">遊ぶ</button></div></section>
+<div class="result" id="result" hidden><div>YOUR MATCHA SCORE</div><strong id="finalScore">0</strong><div>/ 100</div><p id="resultText"></p><button class="start" id="closeResult">戻る</button></div>
 </div>
-<div class="work">
-<div class="bowl-target" id="bowl">
-<div class="bowl-outer"></div><div class="bowl-inside"><div class="tea-surface" id="surface"><div class="water-fill" id="waterFill"></div><div id="bubbles"></div></div></div>
-<svg class="whisk-art" id="whiskArt" viewBox="0 0 120 180" style="display:none"><path d="M52 8 Q60 2 68 8 L66 108 Q60 116 54 108Z" fill="#b98b56" stroke="#795b3d" stroke-width="2"/><g fill="none" stroke="#e9dfc0" stroke-width="3" stroke-linecap="round"><path d="M55 104 Q25 126 21 166"/><path d="M57 108 Q39 133 38 170"/><path d="M59 110 Q52 140 53 173"/><path d="M61 110 L62 174"/><path d="M63 110 Q72 140 71 173"/><path d="M65 108 Q83 133 86 170"/><path d="M67 104 Q97 126 103 166"/></g></svg>
-<div class="stream" id="stream"></div>
-<div class="bowl-actions" id="bowlActions" style="display:none"><button class="discard" id="discardBtn">捨てる</button><button id="finishBtn">完成</button></div>
-</div>
-</div>
-</div>
-<aside class="kettle-area">
-<div class="kettle-card" id="kettle" aria-label="ケトル">
-<svg viewBox="0 0 260 220" aria-hidden="true">
-<defs>
-<linearGradient id="plasticBody" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#c8d0ca"/><stop offset=".22" stop-color="#f5f6f1"/><stop offset=".58" stop-color="#e5e9e3"/><stop offset="1" stop-color="#aeb8b1"/></linearGradient>
-<linearGradient id="plasticHandle" x1="0" x2="1"><stop stop-color="#e6eae4"/><stop offset=".5" stop-color="#aeb8b1"/><stop offset="1" stop-color="#f6f7f2"/></linearGradient>
-<linearGradient id="waterWindow" x1="0" x2="1"><stop stop-color="#a8c7c5"/><stop offset=".5" stop-color="#e4f0eb"/><stop offset="1" stop-color="#8eaeaa"/></linearGradient>
-</defs>
-<ellipse cx="129" cy="198" rx="75" ry="9" fill="#49341f" opacity=".2"/>
-<path d="M75 72 Q48 52 47 79 L49 133 Q50 158 75 155" fill="none" stroke="url(#plasticHandle)" stroke-width="19" stroke-linecap="round"/>
-<path d="M81 63 Q79 49 98 46 L157 46 Q181 50 183 74 L176 163 Q130 181 82 163Z" fill="url(#plasticBody)" stroke="#89948c" stroke-width="2.5"/>
-<path d="M81 80 Q53 64 29 78 L52 108 Q66 103 83 101Z" fill="#e8ece6" stroke="#87938b" stroke-width="2.5"/>
-<path d="M90 83 Q129 75 169 83 L165 148 Q129 163 94 148Z" fill="url(#waterWindow)" opacity=".82" stroke="#8b9f98" stroke-width="1.5"/>
-<path d="M95 110 Q129 104 165 110" stroke="#f8fffb" stroke-width="2" opacity=".7" fill="none"/>
-<path d="M101 44 Q130 35 161 44 L156 53 Q130 48 105 53Z" fill="#d7ddd6" stroke="#87928a" stroke-width="2"/>
-<ellipse cx="131" cy="39" rx="18" ry="6" fill="#c4ccc4" stroke="#87928a" stroke-width="2"/>
-<path d="M123 36 Q131 27 139 36" fill="none" stroke="#7f8a82" stroke-width="4" stroke-linecap="round"/>
-<path d="M79 160 Q130 176 179 160 L183 175 Q130 191 75 175Z" fill="#69756d" stroke="#455149" stroke-width="2"/>
-<path d="M93 178 L167 178" stroke="#dce4dc" stroke-width="2" opacity=".7"/>
-<rect x="119" y="157" width="23" height="5" rx="2.5" fill="#68776b"/>
-<circle cx="130" cy="159.5" r="2" fill="#8fb58e"/>
-<path d="M101 59 Q110 55 120 57" stroke="#fff" stroke-width="3" opacity=".85" fill="none"/>
-</svg>
-</div>
-<div class="kettle-controls" id="kettleControls">
-<button class="kettle-toggle off" id="boilBtn">沸かす</button>
-<div class="thermo-row"><div class="thermo"><div class="thermo-fill" id="thermoFill"></div></div><div class="temp-labels"><span>100℃</span><span>50℃</span><span>0℃</span></div><div class="temp-now" id="tempNow">0℃</div></div>
-</div>
-<div class="kettle-note">茶碗へドラッグして注ぐ</div>
-</aside>
-</div>
-</section>
-<div class="footer" id="gameFooter" style="display:none">MATCHA MASTER</div>
-</div>
-<div class="toast" id="toast"></div>
-<div class="result" id="result"><div class="result-card"><div class="result-title">MATCHA MASTER · RESULT</div><div class="score" id="finalScore">0<small> / 100</small></div><div id="rank"></div><div class="breakdown" id="breakdown"></div><button id="againBtn">もう一服</button></div></div>
 <script>
 (function(){
-var $=function(id){return document.getElementById(id)};
-function showPage(page){$('home').style.display=page==='home'?'block':'none';$('rulesPage').style.display=page==='rules'?'block':'none';$('rankingPage').style.display=page==='ranking'?'block':'none';$('gameDesk').style.display=page==='play'?'block':'none';$('gameFooter').style.display=page==='play'?'block':'none'}
-document.querySelectorAll('[data-page]').forEach(function(btn){btn.addEventListener('click',function(){showPage(btn.dataset.page)})});
-
-var state={scoopLoaded:false,temp:0,heatOn:false,heatStart:0,heatElapsed:0,waterMl:0,pourTemp:0,pourTempTotal:0,pourTime:0,powder:0,linearActiveTime:0,circleActiveTime:0,scoops:0,sifted:false,whiskReady:false,preheated:false,warmup:false,teaStarted:false,linear:0,circles:0,linearTimes:[],circleTimes:[],startWhisk:0,whiskEnded:false,bubbleLevel:0,greenLevel:0,circleShrinkApplied:0,toolUse:{scoop:false,whisk:false,sieve:false,kettle:false},tapMoved:false};
-var heatFrame=0,heatLast=0,drag=null,pourTimer=null,pourPoint=null,toastTimer=null,gesture=null,whiskTimer=null,gestureMoved=false;
-function toast(msg){if(!msg)return;$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){$('toast').classList.remove('show')},1600)}
-function updateTemp(){var t=state.heatElapsed;if(state.heatOn)t+=(performance.now()-state.heatStart)/1000;var p=Math.min(1,t/30);state.temp=Math.round(100*p*p);$('tempNow').textContent=state.temp+'℃';$('thermoFill').style.height=state.temp+'%';if(p>=1&&state.heatOn){state.heatOn=false;state.heatElapsed=30;$('boilBtn').textContent='沸かす';$('boilBtn').classList.add('off');startCooling();return}if(state.heatOn)heatFrame=requestAnimationFrame(updateTemp)}
-var coolingTimer=null;function startCooling(){clearInterval(coolingTimer);coolingTimer=setInterval(function(){if(state.temp>0){state.temp=Math.max(0,state.temp-1);$('tempNow').textContent=state.temp+'℃';$('thermoFill').style.height=state.temp+'%'}else{clearInterval(coolingTimer);coolingTimer=null}},1000)}
-function toggleHeat(){if(state.heatOn){state.heatElapsed+=(performance.now()-state.heatStart)/1000;state.heatOn=false;cancelAnimationFrame(heatFrame);$('boilBtn').textContent='沸かす';$('boilBtn').classList.add('off')}else{clearInterval(coolingTimer);coolingTimer=null;if(state.temp>=100)return;state.heatOn=true;state.heatStart=performance.now();$('boilBtn').textContent='停止';$('boilBtn').classList.remove('off');heatFrame=requestAnimationFrame(updateTemp)}}
-$('boilBtn').addEventListener('click',toggleHeat);$('kettle').setAttribute('title','タップで沸かす・茶碗へドラッグして注ぐ');
-
-function svgFor(tool){var el=document.querySelector('[data-tool="'+tool+'"]');return el?el.innerHTML:''}
-function overlapRect(r,x,y){return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
-function startDrag(e,kind,source){if(e.button!==undefined&&e.button!==0)return;e.preventDefault();var svg=kind==='kettle'?$('kettle').querySelector('svg').outerHTML:svgFor(kind);drag={kind:kind,source:source,startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,moved:false,svg:svg};source.classList.add('dragging');var ghost=document.createElement('div');ghost.className='drag-ghost';ghost.innerHTML=svg;ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';ghost.id='dragGhost';document.body.appendChild(ghost)}
-document.querySelectorAll('[data-tool]').forEach(function(el){el.addEventListener('pointerdown',function(e){startDrag(e,el.dataset.tool,el)})});
-$('kettle').addEventListener('pointerdown',function(e){if(e.target.closest('svg'))startDrag(e,'kettle',$('kettle'))});
-function onMove(e){if(!drag)return;var dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;if(Math.abs(dx)+Math.abs(dy)>8)drag.moved=true;drag.x=e.clientX;drag.y=e.clientY;var g=$('dragGhost');if(g){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';g.style.transform=drag.kind==='kettle'&&drag.moved?'translate(-50%,-50%) rotate(24deg)':'translate(-50%,-50%)'}if(drag.kind==='kettle'&&drag.moved){var target=document.elementFromPoint(e.clientX,e.clientY);var over=target&&target.closest('#bowl');if(over&&state.temp>0){$('stream').classList.add('active');if(!pourTimer)pourTimer=setInterval(function(){if(!drag)return;var q=document.elementFromPoint(drag.x,drag.y);if(q&&q.closest('#bowl')){var add=1;state.waterMl+=add;state.pourTempTotal+=state.temp*add;state.pourTime+=.1;state.pourTemp=state.pourTempTotal/state.waterMl;state.toolUse.kettle=true;$('surface').classList.add('has-water');updateWaterFill();}else{$('stream').classList.remove('active')}},100)}else{$('stream').classList.remove('active')}}}
-function onUp(e){if(!drag)return;var d=drag;var target=document.elementFromPoint(e.clientX,e.clientY);var bowl=overlapRect($('bowl').getBoundingClientRect(),e.clientX,e.clientY);var tin=overlapRect(document.querySelector('[data-tool="tin"]').getBoundingClientRect(),e.clientX,e.clientY);var source=d.source;drag=null;clearInterval(pourTimer);pourTimer=null;$('stream').classList.remove('active');var ghost=$('dragGhost');if(ghost)ghost.remove();source.classList.remove('dragging');if(d.kind==='kettle'){if(d.moved&&bowl){if(state.temp<=0){toast('');return}toast('')}else if(!d.moved){toggleHeat()}return}if(!d.moved)return;if(d.kind==='scoop'&&tin){state.scoopLoaded=true;source.classList.add('loaded');toast('抹茶をすくいました');return}if(bowl){if(d.kind==='scoop'){if(!state.scoopLoaded){toast('先に茶杓を抹茶缶に入れてください');return}if(state.waterMl>0&&!state.warmup){toast('');return}state.scoopLoaded=false;source.classList.remove('loaded');source.classList.add('used');state.powder+=.5;state.scoops++;state.toolUse.scoop=true;toast('抹茶を加えました');$('surface').classList.remove('has-water');$('surface').style.background='rgba(224,235,228,.24)';}
-if(d.kind==='sieve'){state.sifted=true;state.toolUse.sieve=true;source.classList.add('used')}
-if(d.kind==='whisk'){state.toolUse.whisk=true;state.whiskReady=true;if(state.waterMl>0&&state.pourTime>0&&state.pourTemp>=60&&!state.teaStarted&&state.powder===0){state.preheated=true;state.warmup=false;toast('')}else if(state.teaStarted){toast('')}else{toast('')}$('whiskArt').style.display='block';}
-if(d.kind==='tin'){toast('')}
-}else if(d.kind==='whisk'&&state.teaStarted){state.whiskReady=true}
+const $=id=>document.getElementById(id);let temp=20,heating=false,heatTimer=null,coolTimer=null,water=0,powder=0,whiskReady=false,score=0,foam=0,drag=null,pourTimer=null,loaded=false,whiskPoints=[],lastMove=0;
+function msg(t){$('feedback').textContent=t}
+function paint(){ $('tempNow').textContent=Math.round(temp)+'℃';$('thermoFill').style.height=temp+'%'}
+function setLiquid(){const l=$('liquid');l.classList.toggle('active',water>0||powder>0);l.style.inset=(Math.max(18,38-water*.22))+'%';l.style.setProperty('--foam',String(Math.min(.82,foam/100)))}
+function startHeat(){if(heating){heating=false;clearInterval(heatTimer);$('heatBtn').textContent='加熱する';return}heating=true;$('heatBtn').textContent='加熱停止';clearInterval(coolTimer);heatTimer=setInterval(()=>{temp=Math.min(100,temp+1);paint();if(temp>=100){heating=false;clearInterval(heatTimer);$('heatBtn').textContent='加熱する';msg('沸騰しました。少し冷ましてから注いでください。');coolTimer=setInterval(()=>{if(!heating&&temp>20){temp=Math.max(20,temp-.25);paint()}},1000)}},450)}
+function reset(){clearInterval(heatTimer);clearInterval(coolTimer);heating=false;temp=20;water=0;powder=0;foam=0;whiskReady=false;loaded=false;score=0;$('heatBtn').textContent='加熱する';$('liquid').classList.remove('active');$('liquid').style.inset='18%';$('liquid').style.setProperty('--foam','.08');paint();$('score').textContent='0点';msg('道具をドラッグして始めましょう。')}
+function scoreNow(){score=Math.max(0,Math.min(100,Math.round(Math.min(20,powder*10)+Math.min(20,water/3)+Math.max(0,20-Math.abs(temp-80)*.6)+(whiskReady?10:0)+foam*.3)));$('score').textContent=score+'点'}
+function position(e){return{x:e.clientX,y:e.clientY}}
+function startDrag(el,e){e.preventDefault();const r=el.getBoundingClientRect();drag={el,type:el.dataset.tool||'kettle',offsetX:r.width/2,offsetY:r.height/2};const ghost=el.cloneNode(true);ghost.classList.add('dragging');ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';document.body.appendChild(ghost);drag.ghost=ghost;el.setPointerCapture?.(e.pointerId);document.addEventListener('pointermove',moveDrag);document.addEventListener('pointerup',endDrag,{once:true})}
+function moveDrag(e){if(!drag)return;drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';if(drag.type==='kettle'){$('stream').classList.toggle('on',insideBowl(e.clientX,e.clientY))}}
+function insideBowl(x,y){const r=$('bowl').getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom}
+function endDrag(e){if(!drag)return;const type=drag.type;drag.ghost.remove();drag=null;$('stream').classList.remove('on');if(!insideBowl(e.clientX,e.clientY)&&type!=='scoop')return;
+if(type==='scoop'){const tin=document.querySelector('[data-tool="tin"]').getBoundingClientRect();if(e.clientX>tin.left&&e.clientX<tin.right&&e.clientY>tin.top&&e.clientY<tin.bottom){loaded=true;msg('茶杓に抹茶を取りました。茶碗へ運んでください。');return}if(loaded&&insideBowl(e.clientX,e.clientY)){powder+=.5;loaded=false;setLiquid();scoreNow();msg('抹茶を入れました。茶こしでふるうと均一になります。')}return}
+if(type==='kettle'&&insideBowl(e.clientX,e.clientY)){if(temp<45){msg('お湯がまだ冷たいようです。加熱してください。');return}water=Math.min(60,water+10);setLiquid();scoreNow();msg('お湯を注ぎました。');return}
+if(type==='whisk'&&insideBowl(e.clientX,e.clientY)){whiskReady=true;msg('茶筅を入れました。茶碗の中で動かしてください。');scoreNow();return}
+if(type==='sieve'&&insideBowl(e.clientX,e.clientY)){msg('抹茶をふるいました。');score+=5;scoreNow()}
 }
-document.addEventListener('pointermove',onMove,{passive:false});document.addEventListener('pointerup',onUp);document.addEventListener('pointercancel',onUp);
-$('surface').addEventListener('pointerdown',function(e){if(!state.whiskReady||state.powder<=0||state.waterMl<=0||state.warmup||state.whiskEnded)return;e.preventDefault();$('surface').setPointerCapture(e.pointerId);var r=$('surface').getBoundingClientRect();gesture={points:[{x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()}],start:performance.now()};gestureMoved=false;if(!state.teaStarted){state.teaStarted=true;state.startWhisk=performance.now();state.whiskEnded=false;whiskTimer=setTimeout(function(){state.whiskEnded=true;toast('')},20000)}});
-$('surface').addEventListener('pointermove',function(e){if(!gesture)return;var r=$('surface').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(x<0||y<0||x>r.width||y>r.height)return;var dx=x-gesture.points[gesture.points.length-1].x,dy=y-gesture.points[gesture.points.length-1].y;if(Math.hypot(dx,dy)>2){gesture.points.push({x:x,y:y,t:performance.now()});gestureMoved=true}});
-$('surface').addEventListener('pointerup',endGesture);$('surface').addEventListener('pointercancel',endGesture);
-function endGesture(){if(!gesture)return;var pts=gesture.points,gestureDuration=(performance.now()-gesture.start)/1000;gesture=null;if(pts.length<5||state.whiskEnded)return;var elapsed=(performance.now()-state.startWhisk)/1000;var info=classify(pts);if(info.type==='circle'&&info.count>0&&elapsed>=15&&elapsed<=20){state.circles+=info.count;state.circleActiveTime+=gestureDuration;for(var i=0;i<info.count;i++)state.circleTimes.push((performance.now()-state.startWhisk)/1000);var shrink=Math.floor(state.circles/2)-state.circleShrinkApplied;if(shrink>0){state.bubbleLevel=Math.max(0,state.bubbleLevel-shrink);state.circleShrinkApplied+=shrink}updateBubbles()}else if(info.type==='line'&&info.count>0&&elapsed<=15){state.linear+=info.count;state.linearActiveTime+=gestureDuration;for(var i=0;i<info.count;i++)state.linearTimes.push((performance.now()-state.startWhisk)/1000);state.greenLevel=Math.min(9,Math.floor(state.linear/10));state.bubbleLevel=Math.min(9,Math.floor(state.linear/10));updateSurface()} }
-function classify(pts){var r=$('surface').getBoundingClientRect(),cx=r.width/2,cy=r.height/2,rad=Math.min(r.width,r.height)*.47;var inside=pts.every(function(p){return Math.hypot(p.x-cx,p.y-cy)<=rad});if(!inside)return{type:'none',count:0};var turns=0;for(var i=2;i<pts.length;i++){var a=Math.atan2(pts[i-1].y-pts[i-2].y,pts[i-1].x-pts[i-2].x),b=Math.atan2(pts[i].y-pts[i-1].y,pts[i].x-pts[i-1].x),d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d< -Math.PI)d+=2*Math.PI;turns+=d}var dist=Math.hypot(pts[pts.length-1].x-pts[0].x,pts[pts.length-1].y-pts[0].y);if(Math.abs(turns)>Math.PI*1.6&&dist<rad*.8){return{type:'circle',count:Math.max(1,Math.floor(Math.abs(turns)/(Math.PI*2)))}}var axis='x',xs=pts.map(function(p){return p.x}),ys=pts.map(function(p){return p.y}),rangeX=Math.max.apply(null,xs)-Math.min.apply(null,xs),rangeY=Math.max.apply(null,ys)-Math.min.apply(null,ys);axis=rangeX>=rangeY?'x':'y';var flips=0,last=0;for(var j=1;j<pts.length;j++){var delta=axis==='x'?pts[j].x-pts[j-1].x:pts[j].y-pts[j-1].y;if(Math.abs(delta)<1.2)continue;var sign=delta>0?1:-1;if(last&&sign!==last)flips++;last=sign}var count=Math.floor(flips/2);if(count===0&&pts.length>15&&dist>rad*.55)count=1;return{type:'line',count:count}}
-function updateWaterFill(){var fill=$('waterFill');var ratio=Math.min(1,state.waterMl/60);var diameter=92*Math.sqrt(ratio);fill.style.width=diameter+'%';fill.style.height=diameter+'%';fill.style.opacity=ratio>0?'.94':'0'}
-function updateSurface(){$('surface').classList.add('whisking');var level=state.greenLevel;var light=86-level*4.5,mid=65-level*3.2,dark=49-level*2.3;$('surface').style.setProperty('--tea-light','hsl(91 28% '+light+'%)');$('surface').style.setProperty('--tea-mid','hsl(99 31% '+mid+'%)');$('surface').style.setProperty('--tea-dark','hsl(112 36% '+dark+'%)');updateBubbles()}
-function updateBubbles(){var host=$('bubbles');host.innerHTML='';var count=Math.min(32,Math.max(0,state.bubbleLevel*3));var sizes=state.bubbleLevel===0?[]:[Math.min(30,14+state.bubbleLevel*2),Math.min(26,11+state.bubbleLevel*1.5),Math.min(22,9+state.bubbleLevel)];for(var i=0;i<count;i++){var b=document.createElement('i');b.className='bubble';var s=sizes[i%3];b.style.width=s+'px';b.style.height=s+'px';b.style.left=(8+((i*37)%82))+'%';b.style.top=(8+((i*53)%82))+'%';b.style.opacity=String(.42+(i%4)*.12);host.appendChild(b)}}
-function tapActions(){if(!state.warmup&&!state.teaStarted&&state.waterMl<=0&&state.powder<=0)return;var actions=$('bowlActions');actions.style.display=actions.style.display==='none'?'flex':'none'}
-var lastPointer=null;$('surface').addEventListener('click',function(){if(!gestureMoved)tapActions();gestureMoved=false});
-$('discardBtn').addEventListener('click',function(){if(state.warmup&&!state.teaStarted){state.waterMl=0;state.pourTime=0;state.pourTempTotal=0;state.pourTemp=0;state.warmup=false;updateWaterFill();$('surface').classList.remove('has-water');$('surface').style.background='rgba(224,235,228,.24)';$('whiskArt').style.display='none';$('bowlActions').style.display='none';toast('');return}resetAll();$('bowlActions').style.display='none';toast('')});
-$('finishBtn').addEventListener('click',function(){$('bowlActions').style.display='none';showResult()});
-function resetAll(){if(whiskTimer)clearTimeout(whiskTimer);cancelAnimationFrame(heatFrame);clearInterval(coolingTimer);coolingTimer=null;clearInterval(pourTimer);pourTimer=null;state={scoopLoaded:false,temp:0,heatOn:false,heatStart:0,heatElapsed:0,waterMl:0,pourTemp:0,pourTempTotal:0,pourTime:0,powder:0,scoops:0,sifted:false,whiskReady:false,preheated:false,warmup:false,teaStarted:false,linear:0,circles:0,linearTimes:[],circleTimes:[],startWhisk:0,whiskEnded:false,bubbleLevel:0,greenLevel:0,circleShrinkApplied:0,toolUse:{scoop:false,whisk:false,sieve:false,kettle:false},tapMoved:false};$('tempNow').textContent=state.temp+'℃';$('thermoFill').style.height=state.temp+'%';$('boilBtn').textContent='沸かす';$('boilBtn').classList.add('off');$('surface').className='tea-surface';$('surface').style.background='rgba(224,235,228,.24)';$('waterFill').style.width='0';$('waterFill').style.height='0';$('waterFill').style.opacity='0';$('surface').style.removeProperty('--tea-light');$('surface').style.removeProperty('--tea-mid');$('surface').style.removeProperty('--tea-dark');$('bubbles').innerHTML='';$('whiskArt').style.display='none';$('kettleControls').classList.add('open');document.querySelectorAll('.tool.used,.tool.loaded').forEach(function(x){x.classList.remove('used','loaded')})}
-function bell(value,target,width){return Math.max(0,Math.exp(-Math.pow((value-target)/width,2)))}
-function showResult(){var ratio=state.powder>0?state.waterMl/state.powder:0;var avgTemp=state.pourTime>0?state.pourTempTotal/state.waterMl:0;var tools=(state.toolUse.scoop?3:0)+(state.toolUse.whisk?4:0)+(state.toolUse.sieve?1:0)+(state.toolUse.kettle?2:0);var heat=10*bell(avgTemp,80,18);var ratioScore=15*bell(ratio,30,13);var water=10*bell(state.waterMl,60,24);var prep=state.preheated?10:0;var lineCount=12*bell(state.linear,90,25);var lineTempo=8*bell(state.linear/Math.max(.5,state.linearActiveTime),6,2.1);var circleCount=7*bell(state.circles,5,2);var circleTempo=5*bell(state.circles/Math.max(.5,state.circleActiveTime),1,.55);var order=5*((state.linear>0&&state.circles>0)?Math.min(1,(state.linear/90+state.circles/5)/2):0);var foam=15*Math.min(1,(state.greenLevel/7)*.65+(state.bubbleLevel/6)*.35);var total=tools+heat+ratioScore+water+prep+lineCount+lineTempo+circleCount+circleTempo+order+foam;if(!state.preheated)total-=40;total=Math.max(0,Math.min(100,Math.round(total)));$('finalScore').innerHTML=total+'<small> / 100</small>';$('rank').textContent=total>=90?'MASTER':total>=75?'上級':total>=55?'中級':'これから';$('breakdown').innerHTML='道具 '+Math.round(tools)+'点　温度 '+Math.round(heat)+'点<br>分量 '+Math.round(ratioScore+water)+'点　茶筅通し '+(state.preheated?'成功':'未実施')+'<br>点て方 '+Math.round(lineCount+lineTempo+circleCount+circleTempo+order)+'点　泡 '+Math.round(foam)+'点'+(!state.preheated?'<br><strong>茶筅通し未実施：40点減点</strong>':'');$('result').classList.add('open')}
-$('againBtn').addEventListener('click',function(){$('result').classList.remove('open');resetAll()});
+document.querySelectorAll('.tool').forEach(el=>el.addEventListener('pointerdown',e=>startDrag(el,e)));
+$('kettle').addEventListener('pointerdown',e=>startDrag($('kettle'),e));
+$('heatBtn').addEventListener('click',startHeat);
+$('resetBtn').addEventListener('click',reset);$('discardBtn').addEventListener('click',reset);
+let active=false;
+$('bowl').addEventListener('pointerdown',e=>{if(!whiskReady)return;active=true;whiskPoints=[position(e)];$('bowl').setPointerCapture(e.pointerId)});
+$('bowl').addEventListener('pointermove',e=>{if(!active)return;const p=position(e),prev=whiskPoints[whiskPoints.length-1];whiskPoints.push(p);if(whiskPoints.length>24)whiskPoints.shift();const dx=p.x-prev.x,dy=p.y-prev.y;const dist=Math.hypot(dx,dy);if(dist>1){foam=Math.min(100,foam+Math.min(2,dist/18));const xs=whiskPoints.map(p=>p.x),ys=whiskPoints.map(p=>p.y);const rx=Math.max(...xs)-Math.min(...xs),ry=Math.max(...ys)-Math.min(...ys);if(whiskPoints.length>6&&(rx>ry*1.4||ry>rx*1.4)){foam=Math.min(100,foam+1)}else if(whiskPoints.length>8){foam=Math.min(100,foam+1.2)}setLiquid();scoreNow()}});
+function stopWhisk(){active=false} $('bowl').addEventListener('pointerup',stopWhisk);$('bowl').addEventListener('pointercancel',stopWhisk);
+$('finishBtn').addEventListener('click',()=>{$('finalScore').textContent=score;$('resultText').textContent=score>=80?'きめ細かい泡に近づきました。':score>=50?'よい一服です。もう少し泡立ててみましょう。':'工程を試しながら、もう一度点ててみましょう。';$('result').hidden=false});
+$('closeResult').addEventListener('click',()=>$('result').hidden=true);
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(b.dataset.page).classList.add('active');document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('active',n.dataset.page===b.dataset.page))}));
+paint();msg('道具をドラッグして始めましょう。');
 })();
 </script>
-</body>
-</html>
+</body></html>
