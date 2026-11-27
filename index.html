@@ -4,118 +4,88 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080807"><title>MATCHA MASTER</title>
 <style>
-:root{--black:#080807;--panel:#11110f;--line:#39372f;--ivory:#e8e0d0;--muted:#a49b89;--gold:#a58b5d;--green:#71864c}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--black);color:var(--ivory);font-family:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP",serif}
-button{font:inherit;color:inherit;border:1px solid #5a5140;background:#171612;padding:10px 16px;cursor:pointer}
-button:active{background:#29251c}
-.app{max-width:1240px;margin:auto;padding:18px 24px 30px}
-header{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 2px 13px}
-.brand{font-size:17px;letter-spacing:.24em}.sub{font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:5px}
-nav{display:flex;gap:6px}nav button{background:transparent;border-color:transparent;color:#b6ad9b;font-size:13px;padding:8px 12px}nav button.active{border-bottom:1px solid var(--gold);color:#eee5d3}
+:root{color-scheme:dark;--bg:#090908;--panel:#12110f;--line:#4a4336;--gold:#b69a69;--paper:#e8dfcd;--muted:#a89d88}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--paper);font-family:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+button{font:inherit;color:inherit;background:#171510;border:1px solid #766346;padding:12px 22px;cursor:pointer}button:active{background:#2a2419}
+.app{max-width:1440px;margin:auto;padding:18px 26px 28px}
+header{height:58px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:0 4px 12px}
+.brand{font-size:17px;letter-spacing:.28em}.tag{font-size:10px;color:var(--muted);letter-spacing:.2em;margin-top:4px}
+nav{display:flex;gap:7px}nav button{border-color:transparent;background:transparent;padding:8px 13px;color:#b9ad98;font-size:13px}nav button.active{color:#f0e4cd;border-bottom-color:var(--gold)}
 .page{display:none}.page.active{display:block}
-.intro{max-width:680px;margin:44px auto;padding:34px;background:#10100e;border:1px solid #403b30}
-h1{font-size:30px;font-weight:500;letter-spacing:.12em;margin:0 0 15px}.intro p{line-height:2.1;font-size:14px;color:#b9b09f}
-.start{margin-top:20px;border-color:var(--gold);padding:12px 26px}.home-actions{display:flex;flex-wrap:wrap;gap:10px}.home-intro{margin-top:12vh}.home-actions button{min-width:130px}
-.stage{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 10px;font-size:13px;letter-spacing:.12em;color:#c8bda8}
-.scene{position:relative;isolation:isolate;min-height:700px;overflow:hidden;border:1px solid #39352d;background:#100f0d}
-.scene:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#05050488,#05050466),url("https://images.unsplash.com/photo-1755685977172-213081976785?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400") center 52%/cover no-repeat;filter:brightness(.62) saturate(.78)}
-.scene:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0008,transparent 35%,#0005)}
-.worktop{min-height:700px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(390px,1fr) 172px;gap:12px}
-.bowl-zone{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:390px}
-.bowl{position:relative;width:min(420px,68vw);aspect-ratio:1;border-radius:50%;touch-action:none;filter:drop-shadow(0 20px 20px #000c);background-image:url("https://images.unsplash.com/photo-1755685977172-213081976785?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1800");background-size:235% auto;background-position:76% 54%;background-repeat:no-repeat;clip-path:ellipse(49% 49% at 50% 50%)}
-.bowl-rim{position:absolute;inset:13%;border-radius:50%;border:9px solid #292820aa;box-shadow:inset 0 8px 15px #000a,0 0 0 2px #b7a98a55;overflow:hidden}
-.tea{position:absolute;inset:7%;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 35% 24%,#a4a46b,#596b3c 55%,#26351d 100%);opacity:0;transition:opacity .25s}
-.tea.visible{opacity:1}
-.tea:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 40% 35%,#c3c98d66,transparent 65%);opacity:.65}
-.foam{position:absolute;inset:4%;border-radius:50%;opacity:0;background-image:radial-gradient(circle,#e5e7c7 0 1px,transparent 1.7px),radial-gradient(circle,#d5dbb2 0 1px,transparent 1.8px);background-size:9px 9px,13px 13px;background-position:0 0,4px 5px;transition:opacity .25s}
-.stream{position:fixed;z-index:1200;left:0;top:0;width:0;height:6px;opacity:0;transform-origin:0 50%;border-radius:50%;background:linear-gradient(180deg,#e5eee9,#9bbdb6 45%,#edf1e8);filter:blur(.55px);pointer-events:none;box-shadow:0 0 5px #d9e8df66}.whisk-live{position:absolute;z-index:7;width:85px;height:105px;object-fit:cover;object-position:80% 40%;border-radius:45%;display:none;pointer-events:none;filter:drop-shadow(0 5px 5px #000a);transform:translate(-50%,-50%)}
-.stream.on{height:170px;opacity:.9;animation:pour .25s linear infinite}
-@keyframes pour{50%{transform:translateX(-48%) scaleX(.78)}}
-.tools{grid-column:2;grid-row:1;align-self:center;display:flex;flex-direction:column;gap:13px;padding:18px;background:#0b0b09d9;border:1px solid #514a3c}
-.tool{min-height:76px;display:flex;align-items:center;gap:12px;padding:8px 10px;background:#151410;border:1px solid #3e392f;touch-action:none;user-select:none;cursor:grab}
-.tool:active{cursor:grabbing}.tool img{width:64px;height:58px;object-fit:cover;background:#171611}.tool .tool-copy{font-size:13px;line-height:1.5}.tool small{display:block;font-size:10px;color:#a89d87;margin-top:3px}
-.tool.tin{cursor:default}.tin-photo{object-position:52% 48%}.scoop-photo{object-position:30% 35%}
-.kettle-row{grid-column:1/3;grid-row:2;display:flex;align-items:center;justify-content:center;gap:22px;padding:12px 20px;background:#0a0a09e8;border-top:1px solid #5b513f;min-height:172px}
-.kettle{width:190px;height:136px;flex:none;position:relative;touch-action:none;cursor:grab;user-select:none}
-.kettle img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 8px #000a);pointer-events:none}
-.kettle.dragging{z-index:30;opacity:.95}
-.temperature{display:flex;align-items:center;gap:12px}
-.thermometer{height:92px;width:12px;border:1px solid #797263;border-radius:10px;background:#24231e;position:relative;overflow:hidden}
-.thermometer i{position:absolute;bottom:0;left:0;right:0;height:20%;background:#b65a43;transition:height .2s}
-.scale{height:92px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#a69d8b}
-.reading{min-width:76px;font-size:29px;font-variant-numeric:tabular-nums;color:#e9dec7}
-.temp-actions{display:flex;flex-direction:column;gap:8px}.temp-actions button{min-width:110px;border-color:#8c7750;color:#e8ddc7}.temp-actions button.secondary{border-color:#514b40;color:#b7ad9b}
-.kettle-caption{max-width:120px;font-size:11px;line-height:1.7;color:#a69b86}
-.feedback{min-height:25px;text-align:center;font-size:13px;color:#d7c9aa;padding:8px}
-.actions{display:flex;justify-content:center;gap:9px;margin:4px 0 15px}.actions button{min-width:120px}.actions .light{background:#11110f;border-color:#49443a}
-.drag-ghost{position:fixed;z-index:1000;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 12px 12px #000b)}
-.particles{position:fixed;inset:0;pointer-events:none;z-index:1001}
-.particle{position:absolute;width:5px;height:5px;border-radius:50%;background:#a5b36b;box-shadow:0 0 3px #d1d99b;animation:fall .65s ease-in forwards}
-@keyframes fall{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
-.result{max-width:540px;margin:35px auto;padding:30px;background:#10100e;border:1px solid #504734;text-align:center}.result strong{display:block;font-size:68px;color:#d8c49b;font-weight:400}
-@media(max-width:720px){.app{padding:12px}.brand{font-size:13px}nav button{font-size:11px;padding:7px 6px}.worktop{min-height:0;padding:10px;display:flex;flex-direction:column;gap:9px}.scene{min-height:0}.bowl-zone{min-height:290px}.bowl{width:min(310px,78vw)}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px}.tool{min-height:60px;padding:5px;gap:6px}.tool img{width:43px;height:42px}.tool .tool-copy{font-size:11px}.tool small{font-size:9px}.kettle-row{flex-wrap:wrap;gap:10px;padding:10px 6px;min-height:0}.kettle{width:115px;height:86px}.temperature{gap:6px}.thermometer,.scale{height:72px}.reading{font-size:22px;min-width:54px}.temp-actions button{min-width:76px;padding:8px 5px;font-size:11px}.kettle-caption{display:none}.intro{margin:25px 0;padding:22px}}
+.home{position:relative;min-height:min(76vh,790px);margin-top:18px;display:grid;grid-template-columns:35% 65%;overflow:hidden;border:1px solid #393328;background:radial-gradient(ellipse at 68% 42%,#29251b 0,#171510 44%,#090908 100%)}
+.home-copy{z-index:2;align-self:center;padding:clamp(24px,5vw,72px)}h1{font-size:clamp(32px,4vw,56px);font-weight:400;letter-spacing:.16em;line-height:1.55;margin:0 0 16px}.home-copy p{font-size:14px;line-height:2.2;color:#b9ad98;max-width:340px}.home-buttons{display:grid;gap:12px;max-width:240px;margin-top:32px}.home-buttons button{text-align:left;min-height:52px;letter-spacing:.16em;padding-left:20px}.home-art{position:relative;min-height:530px;background:linear-gradient(90deg,#090908 0%,transparent 30%),radial-gradient(ellipse at 50% 55%,#55463255,transparent 65%)}
+.home-art svg{width:100%;height:100%;position:absolute;inset:0}
+.game-head{display:flex;justify-content:space-between;align-items:center;padding:22px 4px 12px;font-size:14px;letter-spacing:.12em;color:#d6c7aa}
+.stage{position:relative;min-height:650px;border:1px solid #40392e;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#29251e,#11100e 72%,#090908)}
+.stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 5px);pointer-events:none}
+.surface{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,#65533a24,transparent 65%)}
+.bowl-target{position:absolute;left:39%;top:26%;width:32%;max-width:390px;aspect-ratio:1;touch-action:none}
+.bowl-target svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 22px 18px #000c)}
+.liquid{position:absolute;left:18%;top:29%;width:64%;height:62%;border-radius:50%;background:radial-gradient(ellipse at 35% 25%,#9aa45d,#586438 65%,#29351c);opacity:0;transform:scale(.85);transition:opacity .3s,transform .3s;overflow:hidden}
+.liquid.show{opacity:1;transform:scale(1)}.liquid:after{content:"";position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle,#d9dcb8 0 1px,transparent 2px);background-size:11px 11px;opacity:var(--foam,0)}
+.object{position:absolute;touch-action:none;user-select:none;cursor:grab;filter:drop-shadow(0 12px 9px #000a)}.object:active{cursor:grabbing}.object svg{width:100%;height:100%;overflow:visible}
+.tin{left:9%;top:13%;width:132px;height:178px}.scoop{left:22%;top:57%;width:185px;height:66px}.whisk{right:11%;top:24%;width:115px;height:230px}.sifter{right:12%;bottom:7%;width:130px;height:85px}
+.kettle{left:5%;bottom:6%;width:245px;height:205px;z-index:5}
+.kettle svg{overflow:visible}
+.temp-panel{position:absolute;right:4%;bottom:5%;display:flex;align-items:center;gap:15px;padding:14px 17px;background:#0b0b09e8;border:1px solid #514838;z-index:4}
+.temp-number{font-size:27px;min-width:75px;font-variant-numeric:tabular-nums}.thermo{height:70px;width:9px;border:1px solid #8c806b;border-radius:9px;position:relative;overflow:hidden}.thermo i{position:absolute;bottom:0;left:0;right:0;height:20%;background:#a95d42}
+.temp-controls{display:flex;flex-direction:column;gap:7px}.temp-controls button{font-size:12px;padding:8px 12px}
+.instruction{min-height:32px;text-align:center;color:#d3c5aa;font-size:13px;padding:12px}
+.game-actions{display:flex;justify-content:center;gap:10px;padding-bottom:20px}.game-actions button{min-width:140px}
+.intro{max-width:760px;margin:60px auto;padding:38px;border:1px solid var(--line);background:#11100e}.intro h2{font-size:27px;font-weight:400;letter-spacing:.12em}.intro p{font-size:14px;line-height:2.2;color:#bdb19c}
+.record-note{color:#bdb19c}
+.dragging{z-index:30!important}
+@media(max-width:760px){.app{padding:10px}.brand{font-size:13px}nav button{font-size:11px;padding:7px 6px}.home{grid-template-columns:1fr;min-height:calc(100vh - 100px)}.home-copy{padding:28px 24px 8px}.home-art{min-height:300px;grid-row:1}.home-copy{grid-row:2}.home-buttons{grid-template-columns:repeat(3,1fr);max-width:none;margin-top:20px;gap:6px}.home-buttons button{font-size:12px;padding:8px;min-height:48px;text-align:center}.stage{min-height:650px}.bowl-target{left:29%;top:25%;width:46%}.tin{left:3%;top:5%;width:90px;height:130px}.scoop{left:4%;top:48%;width:130px;height:50px}.whisk{right:3%;top:12%;width:80px;height:165px}.sifter{right:4%;bottom:21%;width:95px;height:60px}.kettle{left:1%;bottom:2%;width:165px;height:145px}.temp-panel{right:2%;bottom:3%;gap:8px;padding:8px}.temp-number{font-size:20px;min-width:58px}.thermo{height:55px}.temp-controls button{font-size:10px;padding:7px}.game-head{font-size:12px}.intro{margin:24px 0;padding:24px}}
 </style>
 </head>
-<body>
-<div class="app">
-<header><div><div class="brand">MATCHA MASTER</div><div class="sub">一服を、手の中で。</div></div><nav><button class="active" data-page="play">遊ぶ</button><button data-page="rules">遊び方</button><button data-page="ranking">記録</button></nav></header>
-<section class="page active" id="home"><div class="intro home-intro"><h1>MATCHA MASTER</h1><p>道具を手に取り、湯を注ぎ、茶筅で一服を点てる。</p><div class="home-actions"><button class="start" data-page="play">遊ぶ</button><button class="start" data-page="rules">遊び方</button><button class="start" data-page="ranking">記録</button></div></div></section>
-<section class="page" id="play">
-<div class="stage"><span>薄茶を点てる</span><span>一服の支度</span></div>
-<div class="scene"><div class="worktop">
-<div class="bowl-zone"><div class="bowl" id="bowl" aria-label="茶碗"><div class="bowl-rim"><div class="tea" id="tea"><div class="foam" id="foam"></div></div></div><div class="stream" id="stream"></div><img class="whisk-live" id="whiskLive" alt="" src="https://images.unsplash.com/photo-1755685977172-213081976785?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=700"></div></div>
-<div class="tools">
-<div class="tool tin" id="tin" data-tool="tin"><img class="tin-photo" alt="抹茶缶" src="https://kimikuratea.com/cdn/shop/files/copy_250611_KT5_3465_1_1080x.jpg?v=1771375492"><span class="tool-copy">抹茶缶<small>固定・直接入れると10g</small></span></div>
-<div class="tool" data-tool="scoop"><img class="scoop-photo" alt="茶杓" src="https://kimikuratea.com/cdn/shop/files/copy_250611_KT5_3465_1_1080x.jpg?v=1771375492"><span class="tool-copy">茶杓<small>缶からすくって茶碗へ</small></span></div>
-<div class="tool" data-tool="sieve"><img alt="茶こし" src="https://ametoramatcha.com/cdn/shop/files/AMETORA-MATCHA-SIFTER.jpg?v=1720029274"><span class="tool-copy">茶こし<small>粉を細かくする</small></span></div>
-<div class="tool" data-tool="whisk"><img alt="茶筅" src="https://images.unsplash.com/photo-1755685977172-213081976785?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=700"><span class="tool-copy">茶筅<small>茶碗の中で点てる</small></span></div>
+<body><div class="app">
+<header><div><div class="brand">MATCHA MASTER</div><div class="tag">一服を、手の中で。</div></div><nav><button data-page="play">遊ぶ</button><button data-page="rules">遊び方</button><button data-page="records">記録</button></nav></header>
+<section class="page active" id="home"><div class="home">
+<div class="home-copy"><h1>抹茶を、<br>点てる。</h1><p>道具を選び、湯を注ぎ、茶筅を動かす。<br>静かな一服の時間を、手の動きで楽しみます。</p><div class="home-buttons"><button data-page="play">遊ぶ</button><button data-page="rules">遊び方</button><button data-page="records">記録</button></div></div>
+<div class="home-art"><svg viewBox="0 0 760 650" role="img" aria-label="抹茶道具"><defs><linearGradient id="cer" x2="0" y2="1"><stop stop-color="#d4c8ad"/><stop offset=".45" stop-color="#8f826b"/><stop offset="1" stop-color="#3d382f"/></linearGradient><linearGradient id="blk" x2="1" y2="1"><stop stop-color="#4d4942"/><stop offset=".5" stop-color="#171716"/><stop offset="1" stop-color="#080808"/></linearGradient><linearGradient id="bam" x2="1"><stop stop-color="#d9bb7d"/><stop offset=".5" stop-color="#a27b43"/><stop offset="1" stop-color="#e1c68c"/></linearGradient></defs>
+<ellipse cx="390" cy="500" rx="310" ry="65" fill="#000" opacity=".45"/>
+<g transform="translate(240 180)"><ellipse cx="155" cy="250" rx="160" ry="48" fill="#090908"/><path d="M0 70 Q12 5 155 0 Q298 5 310 70 L276 228 Q255 275 155 280 Q55 275 34 228Z" fill="url(#cer)" stroke="#b9aa8e" stroke-width="5"/><ellipse cx="155" cy="70" rx="155" ry="58" fill="#b7aa91" stroke="#e0d4bb" stroke-width="7"/><ellipse cx="155" cy="72" rx="137" ry="44" fill="#27271e"/><path d="M30 74 Q155 120 280 74" fill="none" stroke="#e7ddc8" stroke-opacity=".35" stroke-width="5"/></g>
+<g transform="translate(75 95)"><rect x="0" y="28" width="135" height="190" rx="25" fill="url(#blk)" stroke="#76684e" stroke-width="3"/><ellipse cx="67" cy="30" rx="67" ry="20" fill="#292721" stroke="#a58a5d" stroke-width="3"/><ellipse cx="67" cy="27" rx="52" ry="12" fill="#66743c"/><path d="M15 70 Q68 55 120 70" stroke="#84704b" fill="none" opacity=".5"/></g>
+<g transform="translate(535 70)"><path d="M48 8 Q5 65 22 170 L37 255 L95 255 L110 170 Q127 65 84 8Z" fill="url(#bam)" stroke="#80613a" stroke-width="3"/><path d="M50 22 Q-10 120 30 242 M60 20 Q10 120 42 250 M70 20 Q25 120 52 250 M80 20 Q40 120 62 250 M90 25 Q55 120 72 245" stroke="#f0d69e" stroke-width="2" fill="none"/><path d="M30 190 Q67 210 103 190" stroke="#30291d" stroke-width="8" fill="none"/></g>
+<g transform="translate(390 430) rotate(-22)"><rect x="0" y="0" width="215" height="15" rx="7" fill="url(#bam)"/><ellipse cx="10" cy="7" rx="18" ry="9" fill="#caa56b"/></g>
+<g transform="translate(515 420)"><path d="M0 0 Q60 -18 120 0 L105 30 Q60 50 15 30Z" fill="#9c9586" stroke="#d5cbb8" stroke-width="4"/><ellipse cx="60" cy="2" rx="60" ry="16" fill="#bdb5a5" stroke="#e1d9c8" stroke-width="3"/><path d="M12 3 L108 3 M20 10 L100 10" stroke="#67645b" stroke-width="1"/></g></svg></div></div></section>
+<section class="page" id="play"><div class="game-head"><span>薄茶を点てる</span><span id="stepLabel">道具を手に取ってください</span></div>
+<div class="stage" id="stage"><div class="surface"></div>
+<div class="object tin" data-object="tin" aria-label="抹茶缶"><svg viewBox="0 0 150 190"><defs><linearGradient id="tinG" x2="1"><stop stop-color="#39352c"/><stop offset=".45" stop-color="#121211"/><stop offset="1" stop-color="#4a4030"/></linearGradient></defs><ellipse cx="75" cy="25" rx="61" ry="17" fill="#514b3e"/><rect x="14" y="25" width="122" height="142" rx="13" fill="url(#tinG)" stroke="#9c8052" stroke-width="2"/><ellipse cx="75" cy="25" rx="61" ry="15" fill="#24221d" stroke="#b49a6b" stroke-width="2"/><path d="M22 74 H128 M22 125 H128" stroke="#756447" opacity=".5"/><text x="75" y="108" fill="#d4c39c" font-size="18" text-anchor="middle">抹茶</text><ellipse cx="75" cy="167" rx="61" ry="13" fill="#151412"/></svg></div>
+<div class="object scoop" data-object="scoop" aria-label="茶杓"><svg viewBox="0 0 220 70"><path d="M34 29 Q7 14 4 25 Q6 46 38 45 L208 40 Q215 35 208 30Z" fill="#c49b5e" stroke="#e0c58d" stroke-width="2"/><path d="M37 34 L204 35" stroke="#76512d" opacity=".6"/></svg></div>
+<div class="bowl-target" id="bowl"><svg viewBox="0 0 400 400"><defs><linearGradient id="bowlBody" x2="0" y2="1"><stop stop-color="#d7cdb8"/><stop offset=".2" stop-color="#a69a83"/><stop offset=".8" stop-color="#69604f"/><stop offset="1" stop-color="#332f28"/></linearGradient><radialGradient id="inside"><stop stop-color="#6d6555"/><stop offset="1" stop-color="#25231d"/></radialGradient></defs><ellipse cx="200" cy="350" rx="170" ry="32" fill="#000" opacity=".55"/><path d="M24 130 Q35 24 200 24 Q365 24 376 130 L341 292 Q320 360 200 363 Q80 360 59 292Z" fill="url(#bowlBody)" stroke="#d7cbb4" stroke-width="5"/><ellipse cx="200" cy="130" rx="176" ry="78" fill="#c5bba6" stroke="#e9dfcb" stroke-width="7"/><ellipse cx="200" cy="130" rx="157" ry="62" fill="url(#inside)"/><path d="M45 137 Q200 205 355 137" stroke="#f2e8d4" stroke-opacity=".25" stroke-width="7" fill="none"/></svg><div class="liquid" id="liquid"></div></div>
+<div class="object whisk" data-object="whisk" aria-label="茶筅"><svg viewBox="0 0 130 245"><defs><linearGradient id="whiskHandle" x2="1"><stop stop-color="#8b6439"/><stop offset=".5" stop-color="#e2c68d"/><stop offset="1" stop-color="#9b7446"/></linearGradient></defs><path d="M43 12 Q65 2 87 12 L84 92 Q82 105 48 105 Q44 100 43 92Z" fill="url(#whiskHandle)" stroke="#8c673c" stroke-width="2"/><path d="M47 100 Q15 142 8 218 Q9 238 22 232 Q37 175 65 143 Q93 175 108 232 Q121 238 122 218 Q115 142 83 100Z" fill="#caa66a" stroke="#e5c98f" stroke-width="2"/><g stroke="#f0d8a4" stroke-width="2" fill="none"><path d="M50 104 Q28 150 15 224 M55 105 Q38 160 25 228 M60 105 Q48 165 36 230 M65 105 Q58 170 48 232 M70 105 Q78 170 82 232 M75 105 Q92 160 96 228 M80 105 Q105 150 115 224"/><path d="M49 112 Q65 150 81 112 M35 135 Q65 170 95 135"/></g><path d="M42 101 Q65 110 88 101" stroke="#30261a" stroke-width="7" fill="none"/></svg></div>
+<div class="object sifter" data-object="sifter" aria-label="茶こし"><svg viewBox="0 0 160 100"><path d="M10 47 Q15 8 77 8 Q140 8 146 47 Q140 88 77 88 Q15 88 10 47Z" fill="#77766f" stroke="#c4bba8" stroke-width="4"/><ellipse cx="78" cy="47" rx="56" ry="32" fill="#aaa99f" stroke="#e0d7c7" stroke-width="3"/><path d="M25 47 H132 M45 20 L110 75 M110 20 L45 75 M78 15 V80" stroke="#696960" stroke-width="1.5"/><path d="M10 47 L0 47 M146 47 L159 47" stroke="#bfb6a5" stroke-width="5"/></svg></div>
+<div class="object kettle" data-object="kettle" aria-label="細口ケトル"><svg viewBox="0 0 270 220"><defs><linearGradient id="kettleBody" x2="1"><stop stop-color="#4a4945"/><stop offset=".35" stop-color="#171716"/><stop offset=".75" stop-color="#090909"/><stop offset="1" stop-color="#33322e"/></linearGradient></defs><path d="M36 75 Q43 30 125 30 Q202 30 214 80 L197 187 Q130 215 62 187Z" fill="url(#kettleBody)" stroke="#5d594f" stroke-width="3"/><ellipse cx="125" cy="77" rx="89" ry="49" fill="#262522" stroke="#777063" stroke-width="3"/><ellipse cx="125" cy="72" rx="74" ry="36" fill="#090909"/><path d="M44 80 Q12 47 4 43 Q-2 40 7 54 L62 145" fill="none" stroke="#252522" stroke-width="17" stroke-linecap="round"/><path d="M202 88 Q235 68 240 91 Q250 137 218 164" fill="none" stroke="#242421" stroke-width="19" stroke-linecap="round"/><path d="M83 30 Q83 6 125 6 Q166 6 166 30" fill="none" stroke="#242320" stroke-width="13"/><path d="M58 183 Q126 211 202 183" fill="none" stroke="#7b7465" stroke-opacity=".5" stroke-width="3"/></svg></div>
+<div class="temp-panel"><div class="thermo"><i id="thermoFill"></i></div><div class="temp-number" id="tempNow">20℃</div><div class="temp-controls"><button id="heatBtn">湯を沸かす</button><button id="resetBtn">初めから</button></div></div>
+</div><div class="instruction" id="instruction">茶杓を抹茶缶へドラッグして、抹茶をすくいます。</div><div class="game-actions"><button id="rinseBtn">茶碗を洗う</button><button id="finishBtn">点て終える</button></div></section>
+<section class="page" id="rules"><div class="intro"><h2>遊び方</h2><p>① 茶杓を抹茶缶へ重ねて抹茶をすくい、茶碗へ運びます。<br>② ケトルを茶碗へ動かして湯を注ぎます。加熱してから注いでください。<br>③ 茶筅を茶碗へ入れ、茶碗の中を前後に動かして点てます。<br>道具は画面上でドラッグできます。点数による評価はありません。</p><button data-page="play">遊ぶ</button></div></section>
+<section class="page" id="records"><div class="intro"><h2>記録</h2><p class="record-note">この版では、点数をつけずに一服の工程を楽しむ仕様です。履歴の保存機能はまだありません。</p><button data-page="play">遊ぶ</button></div></section>
 </div>
-<div class="kettle-row">
-<div class="kettle" id="kettle" aria-label="ケトルを茶碗へドラッグ"><img alt="持ち手と注ぎ口が独立した黒い急須" src="https://item-shopping.c.yimg.jp/i/n/ikitselect_cha-6_2"></div>
-<div class="temperature"><div class="thermometer"><i id="thermoFill"></i></div><div class="scale"><span>100℃</span><span>50℃</span><span>0℃</span></div><div class="reading" id="tempNow">20℃</div></div>
-<div class="temp-actions"><button id="heatBtn">湯を沸かす</button><button class="secondary" id="resetBtn">初めから</button></div><div class="kettle-caption">急須をつかみ、茶碗へ傾けて注ぐ</div>
-</div>
-</div></div>
-<div class="feedback" id="feedback" aria-live="polite">茶杓で抹茶をすくうところから始めましょう。</div>
-<div class="actions"><button class="light" id="discardBtn">茶碗を洗う</button><button id="finishBtn">点て終える</button></div>
-</section>
-<section class="page" id="rules"><div class="intro"><h1>遊び方</h1><p>抹茶缶は固定されています。茶杓を缶に重ねて粉をすくい、茶碗へ運んでください。抹茶缶そのものを茶碗へドラッグすると、10gすべて入ります。急須は持ち手をつかんで茶碗へドラッグし、傾けて注ぎます。湯温は画面下に常時表示されます。茶筅を茶碗へ入れ、茶碗の中を細かく前後に動かすと泡立ちます。</p><button class="start" data-page="play">遊ぶ</button></div></section>
-<section class="page" id="ranking"><div class="intro"><h1>記録</h1><p>ここには、これまでに点てた一服の履歴を表示します。現在は記録機能の保存処理は未実装です。</p><button class="start" data-page="play">遊ぶ</button></div></section>
-<div class="result" id="result" hidden><div>一服の記録</div><p id="resultText"></p><button class="start" id="closeResult">戻る</button></div>
-</div>
-<div class="particles" id="particles"></div>
 <script>
-(function(){
-const $=id=>document.getElementById(id);let temp=20,heating=false,heatTimer=null,coolTimer=null,water=0,powder=0,foam=0,loaded=false,whiskReady=false,drag=null,activeWhisk=false,points=[],pourLoop=null;
-const bowl=$('bowl'),tin=$('tin'),kettle=$('kettle');
-function msg(t){$('feedback').textContent=t}
+(()=>{const $=id=>document.getElementById(id);let page='home',temp=20,heating=false,heatTimer=null,coolTimer=null,water=0,powder=0,foam=0,loaded=false,whiskReady=false,drag=null,whisking=false;
+const instruction=t=>$('instruction').textContent=t;
+function setPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));page=id}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
 function paintTemp(){$('tempNow').textContent=Math.round(temp)+'℃';$('thermoFill').style.height=temp+'%'}
-function updateTea(){const tea=$('tea');tea.classList.toggle('visible',water>0||powder>0);tea.style.inset=Math.max(0,28-water*.3)+'%';$('foam').style.opacity=String(Math.min(.95,foam/100));$('foam').style.backgroundSize=Math.max(5,13-foam/12)+'px '+Math.max(5,13-foam/12)+'px'}
-function calc(){/* 点数評価は行わず、工程と状態のみを表示 */}
-function heat(){if(heating){heating=false;clearInterval(heatTimer);$('heatBtn').textContent='湯を沸かす';return}heating=true;clearInterval(coolTimer);$('heatBtn').textContent='加熱を止める';heatTimer=setInterval(()=>{temp=Math.min(100,temp+.9);paintTemp();if(temp>=100){heating=false;clearInterval(heatTimer);$('heatBtn').textContent='湯を沸かす';msg('湯が沸きました。少し冷ましてから注ぎます。');coolTimer=setInterval(()=>{if(!heating&&temp>20){temp=Math.max(20,temp-.2);paintTemp()}},1000)}},500)}
-function reset(){clearInterval(heatTimer);clearInterval(coolTimer);heating=false;temp=20;water=0;powder=0;foam=0;loaded=false;whiskReady=false;updateTea();paintTemp();calc();$('heatBtn').textContent='湯を沸かす';msg('茶碗を洗いました。新しい一服を始められます。')}
-function rectHit(el,x,y){const r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
-function ghostFor(el,x,y){const g=el.cloneNode(true);g.classList.add('drag-ghost');g.style.width=el.getBoundingClientRect().width+'px';g.style.height=el.getBoundingClientRect().height+'px';g.style.left=x+'px';g.style.top=y+'px';document.body.appendChild(g);return g}
-function startDrag(el,e){e.preventDefault();const type=el===kettle?'kettle':el.dataset.tool;drag={el,type,ghost:ghostFor(el,e.clientX,e.clientY),startX:e.clientX,startY:e.clientY};el.classList.add('dragging');document.addEventListener('pointermove',moveDrag);document.addEventListener('pointerup',endDrag,{once:true});document.addEventListener('pointercancel',endDrag,{once:true})}
-function moveDrag(e){if(!drag)return;drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';const over=rectHit(bowl,e.clientX,e.clientY);if(drag.type==='kettle'){const s=$('stream'),br=bowl.getBoundingClientRect();if(over){const sx=e.clientX-55,sy=e.clientY-5,tx=br.left+br.width*.5,ty=br.top+br.height*.42,dx=tx-sx,dy=ty-sy,len=Math.hypot(dx,dy);s.style.left=sx+'px';s.style.top=sy+'px';s.style.width=len+'px';s.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';s.style.opacity='.95'}else{s.style.opacity='0'}drag.ghost.style.transform='translate(-50%,-50%) rotate(18deg)'} }
-function powderBurst(){const host=$('particles'),r=bowl.getBoundingClientRect();for(let i=0;i<24;i++){const p=document.createElement('i');p.className='particle';p.style.left=(r.left+r.width*.5+(Math.random()-.5)*28)+'px';p.style.top=(r.top+r.height*.52)+'px';p.style.setProperty('--dx',((Math.random()-.5)*75)+'px');p.style.setProperty('--dy',(20+Math.random()*65)+'px');host.appendChild(p);setTimeout(()=>p.remove(),700)}}
-function endDrag(e){if(!drag)return;const d=drag;drag=null;d.el.classList.remove('dragging');d.ghost.remove();$('stream').style.opacity='0';const x=e.clientX,y=e.clientY;
-if(d.type==='scoop'){if(rectHit(tin,x,y)){loaded=true;msg('茶杓に抹茶がのりました。茶碗へ運んでください。');return}if(loaded&&rectHit(bowl,x,y)){powder=Math.min(10,powder+.5);loaded=false;powderBurst();updateTea();calc();msg('抹茶を0.5g加えました。粉が茶碗の底に広がります。')}return}
-if(d.type==='tin'&&rectHit(bowl,x,y)){powder=10;loaded=false;powderBurst();updateTea();calc();msg('抹茶缶を直接入れたため、10gすべて入りました。');return}
-if(d.type==='kettle'&&rectHit(bowl,x,y)){if(temp<45){msg('湯温が低すぎます。先に湯を沸かしてください。');return}const amount=10;let count=0;clearInterval(pourLoop);pourLoop=setInterval(()=>{water=Math.min(60,water+.5);count++;updateTea();calc();if(count>=amount*2){clearInterval(pourLoop);msg('湯を10ml注ぎました。水面が静かに広がります。')}},65);return}
-if(d.type==='whisk'&&rectHit(bowl,x,y)){whiskReady=true;msg('茶筅を入れました。茶碗の中で前後に動かしてください。');calc();return}
-if(d.type==='sieve'&&rectHit(bowl,x,y)){msg('茶こしで粉をふるいました。');powder=Math.max(0,powder);calc()}
+function paintTea(){const l=$('liquid');l.classList.toggle('show',water>0||powder>0);l.style.transform='scale('+Math.min(1,.65+water/100)+')';l.style.setProperty('--foam',Math.min(.9,foam/100))}
+function heat(){if(heating){heating=false;clearInterval(heatTimer);$('heatBtn').textContent='湯を沸かす';return}heating=true;clearInterval(coolTimer);$('heatBtn').textContent='加熱を止める';heatTimer=setInterval(()=>{temp=Math.min(100,temp+1);paintTemp();if(temp>=100){heating=false;clearInterval(heatTimer);$('heatBtn').textContent='湯を沸かす';instruction('湯が沸きました。少し冷ましてから茶碗へ注ぎます。');coolTimer=setInterval(()=>{if(!heating&&temp>20){temp=Math.max(20,temp-.15);paintTemp()}},1000)}},400)}
+function reset(){clearInterval(heatTimer);clearInterval(coolTimer);heating=false;temp=20;water=0;powder=0;foam=0;loaded=false;whiskReady=false;paintTemp();paintTea();$('heatBtn').textContent='湯を沸かす';instruction('茶杓を抹茶缶へドラッグして、抹茶をすくいます。')}
+function hit(el,x,y){const r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
+function begin(el,e){e.preventDefault();const r=el.getBoundingClientRect();drag={el,type:el.dataset.object,ox:e.clientX-r.left,oy:e.clientY-r.top};el.classList.add('dragging');el.style.position='fixed';el.style.left=(e.clientX-drag.ox)+'px';el.style.top=(e.clientY-drag.oy)+'px';el.style.width=r.width+'px';el.style.height=r.height+'px';el.style.margin='0';document.addEventListener('pointermove',move);document.addEventListener('pointerup',end,{once:true});document.addEventListener('pointercancel',end,{once:true})}
+function move(e){if(!drag)return;drag.el.style.left=(e.clientX-drag.ox)+'px';drag.el.style.top=(e.clientY-drag.oy)+'px';}
+function end(e){if(!drag)return;const d=drag;drag=null;const x=e.clientX,y=e.clientY;d.el.classList.remove('dragging');d.el.style.position='';d.el.style.left='';d.el.style.top='';d.el.style.width='';d.el.style.height='';d.el.style.margin='';d.el.style.zIndex='';if(d.type==='scoop'){if(hit(document.querySelector('[data-object=tin]'),x,y)){loaded=true;instruction('抹茶をすくいました。茶杓を茶碗へ運びます。')}else if(loaded&&hit($('bowl'),x,y)){powder+=.5;loaded=false;instruction('抹茶を茶碗へ入れました。もう一度すくうこともできます。');paintTea()}return}
+if(d.type==='tin'&&hit($('bowl'),x,y)){powder=10;paintTea();instruction('抹茶缶から茶碗へ抹茶を入れました。');return}
+if(d.type==='kettle'&&hit($('bowl'),x,y)){if(temp<45){instruction('湯温が低いようです。先に湯を沸かしてください。');return}water=Math.min(60,water+10);paintTea();instruction('湯を注ぎました。水面が茶碗に広がります。');return}
+if(d.type==='whisk'&&hit($('bowl'),x,y)){whiskReady=true;instruction('茶筅を茶碗に入れました。茶碗の中を前後に動かしてください。');return}
+if(d.type==='sifter'&&hit($('bowl'),x,y)){instruction('茶こしを使いました。粉を細かくしてから点てます。')}
 }
-document.querySelectorAll('.tool[data-tool]').forEach(el=>el.addEventListener('pointerdown',e=>startDrag(el,e)));
-kettle.addEventListener('pointerdown',e=>startDrag(kettle,e));
-$('heatBtn').addEventListener('click',heat);$('resetBtn').addEventListener('click',reset);$('discardBtn').addEventListener('click',reset);
-bowl.addEventListener('pointerdown',e=>{if(!whiskReady)return;activeWhisk=true;points=[{x:e.clientX,y:e.clientY}];bowl.setPointerCapture(e.pointerId)});
-bowl.addEventListener('pointermove',e=>{if(!activeWhisk)return;points.push({x:e.clientX,y:e.clientY});if(points.length>28)points.shift();const r=bowl.getBoundingClientRect(),w=$('whiskLive');w.style.display='block';w.style.left=(e.clientX-r.left)+'px';w.style.top=(e.clientY-r.top)+'px';if(points.length>2){const a=points[points.length-1],b=points[points.length-2],dist=Math.hypot(a.x-b.x,a.y-b.y);foam=Math.min(100,foam+dist*.13);w.style.transform='translate(-50%,-50%) rotate('+Math.atan2(a.y-b.y,a.x-b.x)+'rad)';updateTea();calc()}});
-function stopWhisk(){activeWhisk=false;$('whiskLive').style.display='none'}bowl.addEventListener('pointerup',stopWhisk);bowl.addEventListener('pointercancel',stopWhisk);
-$('finishBtn').addEventListener('click',()=>{$('resultText').textContent='抹茶 '+powder.toFixed(1)+'g ／ 湯 '+water.toFixed(0)+'ml ／ 湯温 '+Math.round(temp)+'℃';$('result').hidden=false});
-$('closeResult').addEventListener('click',()=>$('result').hidden=true);
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(b.dataset.page).classList.add('active');document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('active',n.dataset.page===b.dataset.page))}));
-paintTemp();calc();
+document.querySelectorAll('.object').forEach(el=>el.addEventListener('pointerdown',e=>begin(el,e)));
+$('heatBtn').addEventListener('click',heat);$('resetBtn').addEventListener('click',reset);$('rinseBtn').addEventListener('click',reset);
+$('bowl').addEventListener('pointerdown',e=>{if(!whiskReady)return;whisking=true;$('bowl').setPointerCapture(e.pointerId)});
+$('bowl').addEventListener('pointermove',e=>{if(!whisking)return;foam=Math.min(100,foam+1.8);paintTea();instruction('茶筅を動かしています。細かく前後に動かしましょう。')});
+function stopWhisk(){whisking=false} $('bowl').addEventListener('pointerup',stopWhisk);$('bowl').addEventListener('pointercancel',stopWhisk);
+$('finishBtn').addEventListener('click',()=>{instruction('一服を点て終えました。茶碗を洗って、また最初から楽しめます。')});
+paintTemp();paintTea();
 })();
-</script>
-</body></html>
+</script></body></html>
