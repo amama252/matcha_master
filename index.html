@@ -29,7 +29,7 @@ h1{font-size:30px;font-weight:500;letter-spacing:.12em;margin:0 0 15px}.intro p{
 .tea.visible{opacity:1}
 .tea:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 40% 35%,#c3c98d66,transparent 65%);opacity:.65}
 .foam{position:absolute;inset:4%;border-radius:50%;opacity:0;background-image:radial-gradient(circle,#e5e7c7 0 1px,transparent 1.7px),radial-gradient(circle,#d5dbb2 0 1px,transparent 1.8px);background-size:9px 9px,13px 13px;background-position:0 0,4px 5px;transition:opacity .25s}
-.stream{position:absolute;z-index:8;left:50%;top:44%;width:7px;height:0;opacity:0;transform:translateX(-50%);border-radius:50%;background:linear-gradient(90deg,#9dbab2,#f0eee0,#91aaa2);filter:blur(.6px);pointer-events:none}
+.stream{position:fixed;z-index:1200;left:0;top:0;width:0;height:6px;opacity:0;transform-origin:0 50%;border-radius:50%;background:linear-gradient(180deg,#e5eee9,#9bbdb6 45%,#edf1e8);filter:blur(.55px);pointer-events:none;box-shadow:0 0 5px #d9e8df66}.whisk-live{position:absolute;z-index:7;width:85px;height:105px;object-fit:cover;object-position:80% 40%;border-radius:45%;display:none;pointer-events:none;filter:drop-shadow(0 5px 5px #000a);transform:translate(-50%,-50%)}
 .stream.on{height:170px;opacity:.9;animation:pour .25s linear infinite}
 @keyframes pour{50%{transform:translateX(-48%) scaleX(.78)}}
 .tools{grid-column:2;grid-row:1;align-self:center;display:flex;flex-direction:column;gap:13px;padding:18px;background:#0b0b09d9;border:1px solid #514a3c}
@@ -63,11 +63,11 @@ h1{font-size:30px;font-weight:500;letter-spacing:.12em;margin:0 0 15px}.intro p{
 <section class="page active" id="play">
 <div class="stage"><span>薄茶を点てる</span><span class="score" id="score">0点</span></div>
 <div class="scene"><div class="worktop">
-<div class="bowl-zone"><div class="bowl" id="bowl" aria-label="茶碗"><div class="bowl-rim"><div class="tea" id="tea"><div class="foam" id="foam"></div></div></div><div class="stream" id="stream"></div></div></div>
+<div class="bowl-zone"><div class="bowl" id="bowl" aria-label="茶碗"><div class="bowl-rim"><div class="tea" id="tea"><div class="foam" id="foam"></div></div></div><div class="stream" id="stream"></div><img class="whisk-live" id="whiskLive" alt="" src="https://images.unsplash.com/photo-1755685977172-213081976785?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=700"></div></div>
 <div class="tools">
 <div class="tool tin" id="tin" data-tool="tin"><img class="tin-photo" alt="抹茶缶" src="https://kimikuratea.com/cdn/shop/files/copy_250611_KT5_3465_1_1080x.jpg?v=1771375492"><span class="tool-copy">抹茶缶<small>固定・直接入れると10g</small></span></div>
 <div class="tool" data-tool="scoop"><img class="scoop-photo" alt="茶杓" src="https://kimikuratea.com/cdn/shop/files/copy_250611_KT5_3465_1_1080x.jpg?v=1771375492"><span class="tool-copy">茶杓<small>缶からすくって茶碗へ</small></span></div>
-<div class="tool" data-tool="sieve"><img alt="茶こし" src="https://www.nihon-cha.or.jp/pdf/nihoncha-a3.pdf"><span class="tool-copy">茶こし<small>粉を細かくする</small></span></div>
+<div class="tool" data-tool="sieve"><img alt="茶こし" src="https://ametoramatcha.com/cdn/shop/files/AMETORA-MATCHA-SIFTER.jpg?v=1720029274"><span class="tool-copy">茶こし<small>粉を細かくする</small></span></div>
 <div class="tool" data-tool="whisk"><img alt="茶筅" src="https://images.unsplash.com/photo-1755685977172-213081976785?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=700"><span class="tool-copy">茶筅<small>茶碗の中で点てる</small></span></div>
 </div>
 <div class="kettle-row">
@@ -97,9 +97,9 @@ function reset(){clearInterval(heatTimer);clearInterval(coolTimer);heating=false
 function rectHit(el,x,y){const r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
 function ghostFor(el,x,y){const g=el.cloneNode(true);g.classList.add('drag-ghost');g.style.width=el.getBoundingClientRect().width+'px';g.style.height=el.getBoundingClientRect().height+'px';g.style.left=x+'px';g.style.top=y+'px';document.body.appendChild(g);return g}
 function startDrag(el,e){e.preventDefault();const type=el===kettle?'kettle':el.dataset.tool;drag={el,type,ghost:ghostFor(el,e.clientX,e.clientY),startX:e.clientX,startY:e.clientY};el.classList.add('dragging');document.addEventListener('pointermove',moveDrag);document.addEventListener('pointerup',endDrag,{once:true});document.addEventListener('pointercancel',endDrag,{once:true})}
-function moveDrag(e){if(!drag)return;drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';const over=rectHit(bowl,e.clientX,e.clientY);if(drag.type==='kettle'){$('stream').classList.toggle('on',over);drag.ghost.style.transform='translate(-50%,-50%) rotate(18deg)'} }
+function moveDrag(e){if(!drag)return;drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';const over=rectHit(bowl,e.clientX,e.clientY);if(drag.type==='kettle'){const s=$('stream'),br=bowl.getBoundingClientRect();if(over){const sx=e.clientX-55,sy=e.clientY-5,tx=br.left+br.width*.5,ty=br.top+br.height*.42,dx=tx-sx,dy=ty-sy,len=Math.hypot(dx,dy);s.style.left=sx+'px';s.style.top=sy+'px';s.style.width=len+'px';s.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';s.style.opacity='.95'}else{s.style.opacity='0'}drag.ghost.style.transform='translate(-50%,-50%) rotate(18deg)'} }
 function powderBurst(){const host=$('particles'),r=bowl.getBoundingClientRect();for(let i=0;i<24;i++){const p=document.createElement('i');p.className='particle';p.style.left=(r.left+r.width*.5+(Math.random()-.5)*28)+'px';p.style.top=(r.top+r.height*.52)+'px';p.style.setProperty('--dx',((Math.random()-.5)*75)+'px');p.style.setProperty('--dy',(20+Math.random()*65)+'px');host.appendChild(p);setTimeout(()=>p.remove(),700)}}
-function endDrag(e){if(!drag)return;const d=drag;drag=null;d.el.classList.remove('dragging');d.ghost.remove();$('stream').classList.remove('on');const x=e.clientX,y=e.clientY;
+function endDrag(e){if(!drag)return;const d=drag;drag=null;d.el.classList.remove('dragging');d.ghost.remove();$('stream').style.opacity='0';const x=e.clientX,y=e.clientY;
 if(d.type==='scoop'){if(rectHit(tin,x,y)){loaded=true;msg('茶杓に抹茶がのりました。茶碗へ運んでください。');return}if(loaded&&rectHit(bowl,x,y)){powder=Math.min(10,powder+.5);loaded=false;powderBurst();updateTea();calc();msg('抹茶を0.5g加えました。粉が茶碗の底に広がります。')}return}
 if(d.type==='tin'&&rectHit(bowl,x,y)){powder=10;loaded=false;powderBurst();updateTea();calc();msg('抹茶缶を直接入れたため、10gすべて入りました。');return}
 if(d.type==='kettle'&&rectHit(bowl,x,y)){if(temp<45){msg('湯温が低すぎます。先に湯を沸かしてください。');return}const amount=10;let count=0;clearInterval(pourLoop);pourLoop=setInterval(()=>{water=Math.min(60,water+.5);count++;updateTea();calc();if(count>=amount*2){clearInterval(pourLoop);msg('湯を10ml注ぎました。水面が静かに広がります。')}},65);return}
@@ -110,8 +110,8 @@ document.querySelectorAll('.tool[data-tool]').forEach(el=>el.addEventListener('p
 kettle.addEventListener('pointerdown',e=>startDrag(kettle,e));
 $('heatBtn').addEventListener('click',heat);$('resetBtn').addEventListener('click',reset);$('discardBtn').addEventListener('click',reset);
 bowl.addEventListener('pointerdown',e=>{if(!whiskReady)return;activeWhisk=true;points=[{x:e.clientX,y:e.clientY}];bowl.setPointerCapture(e.pointerId)});
-bowl.addEventListener('pointermove',e=>{if(!activeWhisk)return;points.push({x:e.clientX,y:e.clientY});if(points.length>28)points.shift();if(points.length>2){const a=points[points.length-1],b=points[points.length-2];const dist=Math.hypot(a.x-b.x,a.y-b.y);foam=Math.min(100,foam+dist*.13);updateTea();calc()}});
-function stopWhisk(){activeWhisk=false}bowl.addEventListener('pointerup',stopWhisk);bowl.addEventListener('pointercancel',stopWhisk);
+bowl.addEventListener('pointermove',e=>{if(!activeWhisk)return;points.push({x:e.clientX,y:e.clientY});if(points.length>28)points.shift();const r=bowl.getBoundingClientRect(),w=$('whiskLive');w.style.display='block';w.style.left=(e.clientX-r.left)+'px';w.style.top=(e.clientY-r.top)+'px';if(points.length>2){const a=points[points.length-1],b=points[points.length-2],dist=Math.hypot(a.x-b.x,a.y-b.y);foam=Math.min(100,foam+dist*.13);w.style.transform='translate(-50%,-50%) rotate('+Math.atan2(a.y-b.y,a.x-b.x)+'rad)';updateTea();calc()}});
+function stopWhisk(){activeWhisk=false;$('whiskLive').style.display='none'}bowl.addEventListener('pointerup',stopWhisk);bowl.addEventListener('pointercancel',stopWhisk);
 $('finishBtn').addEventListener('click',()=>{$('finalScore').textContent=score;$('resultText').textContent='抹茶 '+powder.toFixed(1)+'g ／ 湯 '+water.toFixed(0)+'ml ／ 湯温 '+Math.round(temp)+'℃';$('result').hidden=false});
 $('closeResult').addEventListener('click',()=>$('result').hidden=true);
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(b.dataset.page).classList.add('active');document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('active',n.dataset.page===b.dataset.page))}));
