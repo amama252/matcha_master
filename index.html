@@ -22,13 +22,7 @@
  <div class="feedback" id="feedback" aria-live="polite"></div>
  <button class="btn" id="nextBtn" onclick="nextStage()" disabled>次のステージへ</button>
 </section>
-<section id="result" class="hidden panel">
- <div class="stage">CHALLENGE COMPLETE</div><h1 style="margin:8px 0 16px">一服、できあがり。</h1>
- <div class="row" style="align-items:end"><div><div class="result-score" id="totalScore">0</div><div class="muted"></div></div><div class="grade" id="grade">A RANK</div></div>
- <div class="progress" style="height:9px;margin:15px 0 18px"><i id="resultBar"></i></div>
- <div id="breakdown"></div><p class="muted" id="resultComment" style="margin:14px 0"></p>
- <button class="btn" onclick="restart()">もう一度チャレンジ</button><button class="btn secondary" style="margin-top:9px" onclick="showIntro()">タイトルへ戻る</button>
-</section>
+<section id="result" class="hidden panel"><div class="stage">MATCHA TIME</div><h1 style="margin:8px 0 16px">一服、できあがり。</h1><p class="muted" style="margin-bottom:18px">最後まで点て終えました。湯の温度や泡の立ち方を変えて、また違う一服を楽しめます。</p><button class="btn" onclick="restart()">もう一度点てる</button><button class="btn secondary" style="margin-top:9px" onclick="showIntro()">最初の画面へ戻る</button></section>
 <div class="foot">MATCHA MASTER · BROWSER GAME PROTOTYPE</div>
 </main>
 <script>
